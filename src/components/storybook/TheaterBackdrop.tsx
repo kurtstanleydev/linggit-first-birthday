@@ -52,7 +52,7 @@ export function TheaterBackdrop({ scene }: TheaterBackdropProps) {
           rotate: { type: "spring", stiffness: 120, damping: 14 },
           scale: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="pointer-events-auto absolute top-14 right-4 sm:top-16 sm:right-10 w-24 h-24 sm:w-32 sm:h-32 cursor-pointer opacity-90 hover:opacity-100"
+        className="pointer-events-auto absolute top-[62px] right-2.5 sm:top-16 sm:right-10 w-16 h-16 sm:w-28 sm:h-28 cursor-pointer opacity-75 sm:opacity-90 hover:opacity-100"
       >
         <svg viewBox="0 0 140 140" className="w-full h-full drop-shadow-md">
           {/* Spinning Sun Rays */}
@@ -83,12 +83,12 @@ export function TheaterBackdrop({ scene }: TheaterBackdropProps) {
           initial={prefersReducedMotion ? false : { y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 0.92 }}
           transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-          className="absolute top-[58px] sm:top-[64px] inset-x-0 flex justify-center pointer-events-none"
+          className="absolute top-[48px] sm:top-[64px] inset-x-0 flex justify-center pointer-events-none opacity-80 sm:opacity-92"
         >
           <svg
             viewBox="0 0 1200 74"
             preserveAspectRatio="none"
-            className="w-full max-w-[1440px] h-11 sm:h-14"
+            className="w-full max-w-[1440px] h-8 sm:h-14"
           >
             <path
               d="M0 8 Q300 44 600 18 Q900 44 1200 8"
@@ -145,7 +145,7 @@ export function TheaterBackdrop({ scene }: TheaterBackdropProps) {
       )}
 
       {/* Layered Rolling Pop-Up Theater Hills at Bottom */}
-      <div className="absolute inset-x-0 bottom-0 h-[34vh] min-h-[210px] pointer-events-none">
+      <div className="absolute inset-x-0 bottom-0 h-[23vh] min-h-[140px] sm:h-[32vh] sm:min-h-[200px] pointer-events-none">
         {/* Back pastel hill */}
         <svg
           viewBox="0 0 1440 320"

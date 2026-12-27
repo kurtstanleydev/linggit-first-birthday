@@ -1,26 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowUpRight,
-  CalendarDays,
   Check,
   Copy,
   MessageCircle,
   Minus,
   Plus,
-  Sun,
 } from "lucide-react";
+import { eventConfig } from "@/config/event-config";
 import type { formatInvitation, InvitationSettings } from "@/lib/invitation-settings";
 import { audioController } from "@/lib/audio";
-import { downloadBirthdayCalendar } from "@/lib/calendar";
 
 interface RsvpSceneProps {
   settings: InvitationSettings;
   dates: ReturnType<typeof formatInvitation>;
-  onReplayEnvelope: () => void;
+  onReplayEnvelope?: () => void;
 }
 
 type RsvpReceipt = { id: string; editKey: string };
@@ -76,21 +73,24 @@ function GuestStepper({
   }
 
   return (
-    <div>
-      <label htmlFor={`guest-${name}`} className="block text-xs font-extrabold text-[#2e221d] mb-1.5">
+    <div
+      className={`rounded-2xl bg-[#FAF4E8]/75 border px-3 py-2.5 flex flex-col gap-2 ${
+        invalid ? "border-[#C94B77]" : "border-[#EADCC8]"
+      }`}
+    >
+      <label
+        htmlFor={`guest-${name}`}
+        className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A7366] text-center"
+      >
         {label}
       </label>
-      <div
-        className={`grid grid-cols-[44px_1fr_44px] items-center rounded-xl border bg-[#fffbf2] overflow-hidden ${
-          invalid ? "border-[#c94b77]" : "border-[#2e221d]/20 focus-within:border-[#c94b77]"
-        }`}
-      >
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           aria-label={`Remove one ${name === "adults" ? "adult" : "child"}`}
           disabled={disabled || count <= 0}
           onClick={() => step(-1)}
-          className="h-11 flex items-center justify-center bg-[#f8eed9] hover:bg-[#f1e1c0] text-[#9e3359] disabled:opacity-40 transition-colors"
+          className="w-9 h-9 rounded-full bg-white border border-[#E6D7C3] hover:border-[#C94B77] text-[#9E3359] flex items-center justify-center disabled:opacity-35 active:scale-95 transition-[border-color,transform]"
         >
           <Minus className="w-4 h-4" />
         </button>
@@ -108,14 +108,14 @@ function GuestStepper({
             setValue(e.target.value);
             onAdjust();
           }}
-          className="w-full h-11 text-center text-base font-extrabold text-[#2e221d] bg-transparent focus:outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="w-10 text-center font-editorial text-xl font-semibold text-[#2B1F1A] bg-transparent focus:outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button
           type="button"
           aria-label={`Add one ${name === "adults" ? "adult" : "child"}`}
           disabled={disabled || count >= 100}
           onClick={() => step(1)}
-          className="h-11 flex items-center justify-center bg-[#f8eed9] hover:bg-[#f1e1c0] text-[#9e3359] disabled:opacity-40 transition-colors"
+          className="w-9 h-9 rounded-full bg-white border border-[#E6D7C3] hover:border-[#C94B77] text-[#9E3359] flex items-center justify-center disabled:opacity-35 active:scale-95 transition-[border-color,transform]"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -124,7 +124,7 @@ function GuestStepper({
   );
 }
 
-export function RsvpScene({ settings, dates, onReplayEnvelope }: RsvpSceneProps) {
+export function RsvpScene({ settings, dates }: RsvpSceneProps) {
   const prefersReducedMotion = useReducedMotion();
   const [attending, setAttending] = useState(true);
   const [reply, setReply] = useState("");
@@ -161,7 +161,7 @@ export function RsvpScene({ settings, dates, onReplayEnvelope }: RsvpSceneProps)
     }
 
     const lines = [
-      `Hi! Here’s my RSVP for ${settings.nickname}’s first birthday.`,
+      `Hi! Here’s my RSVP for ${eventConfig.celebrant.fullName}’s ${eventConfig.celebrant.occasion}.`,
       `Name: ${name}`,
       `Attending: ${attending ? "Yes" : "No"}`,
     ];
@@ -231,7 +231,7 @@ export function RsvpScene({ settings, dates, onReplayEnvelope }: RsvpSceneProps)
               particleCount: 60,
               spread: 70,
               origin: { y: 0.65 },
-              colors: ["#c94b77", "#fbe07b", "#7bc0e3", "#fffbf2"],
+              colors: ["#C94B77", "#FBE07B", "#6BAED6", "#FFFBF4"],
               disableForReducedMotion: true,
             });
           })
@@ -265,241 +265,200 @@ export function RsvpScene({ settings, dates, onReplayEnvelope }: RsvpSceneProps)
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-      {/* Left: Warm Invitation Postcard Intro */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, x: -18 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.42, ease: [0.23, 1, 0.32, 1] }}
-        className="lg:col-span-5 flex flex-col gap-4 text-center lg:text-left items-center lg:items-start"
+    <div className="rounded-[1.75rem] bg-white border border-[#E6D7C3] shadow-[0_12px_32px_-16px_rgba(43,31,26,0.16)] p-5 sm:p-7">
+      {/* Editorial Stationery Header */}
+      <div className="text-center pb-5 border-b border-[#F1E6D6]">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#9E3359]">
+          {dates.displayDeadline ? `RSVP by ${dates.displayDeadline}` : "RSVP"}
+        </p>
+        <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2B1F1A] mt-1">
+          Will You Join Us?
+        </h2>
+        <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#6B564B] max-w-sm mx-auto leading-relaxed">
+          Kindly let <span className="text-[#2B1F1A] font-bold">{eventConfig.rsvp.hostsLabel}</span> know so we can save your seats.
+        </p>
+      </div>
+
+      <form
+        method="post"
+        onSubmit={handleSubmit}
+        onChange={() => setGuestCountError(false)}
+        hidden={Boolean(reply)}
+        aria-busy={saving}
+        className="pt-5"
       >
-        <div className="w-14 h-14 rounded-2xl bg-[#fbe07b]/70 text-[#9e3359] flex items-center justify-center shadow-sm">
-          <Sun className="w-8 h-8" aria-hidden="true" />
-        </div>
-
-        <div>
-          <span className="inline-block px-3 py-1 rounded-full bg-[#d6eefa] text-[#256f9e] text-xs font-extrabold">
-            RSVP by {dates.displayDeadline}
-          </span>
-          <h2 className="font-storybook text-4xl sm:text-5xl font-bold text-[#2e221d] mt-3 leading-[1.02]">
-            Save me a seat!
-          </h2>
-          <p className="mt-3 text-sm sm:text-base font-semibold text-[#645147] max-w-sm leading-relaxed">
-            Let Mommy &amp; Daddy know who’s coming so we can reserve your seats and prepare toddler loot bags.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => {
-              audioController.playPop();
-              downloadBirthdayCalendar(settings, dates);
-            }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-[#fff8ea] border border-[#e3bf75]/70 text-xs font-extrabold text-[#2e221d] shadow-sm active:scale-95 transition-transform"
-          >
-            <CalendarDays className="w-4 h-4 text-[#c94b77]" aria-hidden="true" />
-            <span>Add to calendar</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onReplayEnvelope}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-[#fff8ea] border border-[#2e221d]/15 text-xs font-extrabold text-[#645147] shadow-sm active:scale-95 transition-transform"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Replay envelope</span>
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Right: Tactile RSVP Form Card */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, delay: 0.08, ease: [0.23, 1, 0.32, 1] }}
-        className="lg:col-span-7 spread-card rounded-[2rem] p-6 sm:p-8"
-      >
-        <form
-          method="post"
-          onSubmit={handleSubmit}
-          onChange={() => setGuestCountError(false)}
-          hidden={Boolean(reply)}
-          aria-busy={saving}
-        >
-          <fieldset disabled={saving} className="space-y-4 border-0 p-0 m-0">
-            <div>
-              <label htmlFor="guest-name" className="block text-xs font-extrabold text-[#2e221d] mb-1.5">
-                Your name or family name
-              </label>
-              <input
-                ref={guestNameRef}
-                id="guest-name"
-                name="name"
-                autoComplete="name"
-                required
-                pattern=".*\S.*"
-                maxLength={100}
-                placeholder="e.g. Tita Sarah & Tito Mark"
-                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#fffbf2] border border-[#2e221d]/20 text-base font-semibold text-[#2e221d] placeholder:text-[#645147]/55 focus:outline-none focus:border-[#c94b77]"
-              />
-            </div>
-
-            <fieldset className="border-0 p-0 m-0">
-              <legend className="text-xs font-extrabold text-[#2e221d] mb-1.5">
-                Will you be joining us?
-              </legend>
-              <div className="grid grid-cols-2 gap-2.5">
-                <label
-                  className={`flex items-center justify-center gap-2 min-h-[48px] px-3 rounded-xl border-2 text-sm font-extrabold cursor-pointer transition-colors ${
-                    attending
-                      ? "border-[#c94b77] bg-[#fadce6]/60 text-[#9e3359]"
-                      : "border-[#2e221d]/15 bg-[#fffbf2] text-[#645147]"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="attending"
-                    checked={attending}
-                    onChange={() => {
-                      audioController.playPop();
-                      setAttending(true);
-                    }}
-                    className="accent-[#c94b77]"
-                  />
-                  <span>Yes, we’re coming!</span>
-                </label>
-                <label
-                  className={`flex items-center justify-center gap-2 min-h-[48px] px-3 rounded-xl border-2 text-sm font-extrabold cursor-pointer transition-colors ${
-                    !attending
-                      ? "border-[#256f9e] bg-[#d6eefa]/70 text-[#1e5a82]"
-                      : "border-[#2e221d]/15 bg-[#fffbf2] text-[#645147]"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="attending"
-                    checked={!attending}
-                    onChange={() => {
-                      audioController.playPop();
-                      setAttending(false);
-                    }}
-                    className="accent-[#256f9e]"
-                  />
-                  <span>Can’t make it</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div className="grid grid-cols-2 gap-3" hidden={!attending}>
-              <GuestStepper
-                label="Adults"
-                name="adults"
-                initial={2}
-                disabled={!attending}
-                invalid={guestCountError}
-                onAdjust={() => setGuestCountError(false)}
-              />
-              <GuestStepper
-                label="Children"
-                name="kids"
-                initial={0}
-                disabled={!attending}
-                invalid={guestCountError}
-                onAdjust={() => setGuestCountError(false)}
-              />
-            </div>
-
-            {guestCountError && (
-              <p className="text-xs font-extrabold text-[#9e3359]" role="alert">
-                Please include at least one adult or child who will attend.
-              </p>
-            )}
-
-            <div>
-              <label htmlFor="guest-message" className="block text-xs font-extrabold text-[#2e221d] mb-1.5">
-                A birthday wish for {settings.nickname} <span className="font-semibold text-[#645147]">(optional)</span>
-              </label>
-              <textarea
-                id="guest-message"
-                name="message"
-                rows={3}
-                maxLength={500}
-                placeholder={`Happy 1st birthday, ${settings.nickname}!`}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#fffbf2] border border-[#2e221d]/20 text-base font-semibold text-[#2e221d] placeholder:text-[#645147]/55 focus:outline-none focus:border-[#c94b77] resize-y"
-              />
-            </div>
-
-            {submitError && (
-              <p className="text-xs font-extrabold text-[#9e3359]" role="alert">
-                {submitError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={saving}
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-[#c94b77] hover:bg-[#9e3359] text-[#fffbf2] font-extrabold text-base shadow-md active:scale-[0.98] disabled:opacity-65 transition-[background-color,transform]"
+        <fieldset disabled={saving} className="space-y-4 border-0 p-0 m-0">
+          <div>
+            <label
+              htmlFor="guest-name"
+              className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A7366] mb-1.5"
             >
-              <span>{saving ? "Saving your RSVP..." : "Send RSVP"}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+              Guest or Family Name
+            </label>
+            <input
+              ref={guestNameRef}
+              id="guest-name"
+              name="name"
+              autoComplete="name"
+              required
+              pattern=".*\S.*"
+              maxLength={100}
+              placeholder="e.g. Ninang Sarah & Family"
+              className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FAF4E8]/65 border border-[#E6D7C3] text-sm sm:text-base font-semibold text-[#2B1F1A] placeholder:text-[#8A7366]/60 focus:bg-white focus:outline-none focus:border-[#C94B77] transition-colors"
+            />
+          </div>
+
+          <fieldset className="border-0 p-0 m-0">
+            <legend className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A7366] mb-1.5">
+              Attendance
+            </legend>
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FAF4E8] border border-[#EADCC8]">
+              <button
+                type="button"
+                aria-pressed={attending}
+                onClick={() => {
+                  audioController.playPop();
+                  setAttending(true);
+                }}
+                className={`min-h-[44px] px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all active:scale-[0.98] ${
+                  attending
+                    ? "bg-[#C94B77] text-[#FFFBF4] shadow-xs"
+                    : "text-[#6B564B] hover:text-[#2B1F1A]"
+                }`}
+              >
+                Joyfully Attending
+              </button>
+              <button
+                type="button"
+                aria-pressed={!attending}
+                onClick={() => {
+                  audioController.playPop();
+                  setAttending(false);
+                }}
+                className={`min-h-[44px] px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all active:scale-[0.98] ${
+                  !attending
+                    ? "bg-[#2B1F1A] text-[#FFFBF4] shadow-xs"
+                    : "text-[#6B564B] hover:text-[#2B1F1A]"
+                }`}
+              >
+                Unable to Attend
+              </button>
+            </div>
           </fieldset>
-        </form>
 
-        {reply && (
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#e4efdc] text-[#2f5a35] flex items-center justify-center">
-              <Check className="w-6 h-6 stroke-[2.5]" />
-            </div>
-            <div>
-              <h3 ref={replyHeadingRef} tabIndex={-1} className="font-storybook text-2xl sm:text-3xl font-bold text-[#2e221d]">
-                Your RSVP is saved!
-              </h3>
-              <p className="text-sm font-semibold text-[#645147] mt-1">
-                We’ve recorded your reply. You can also send a quick copy on WhatsApp.
-              </p>
-            </div>
+          <div className="grid grid-cols-2 gap-3" hidden={!attending}>
+            <GuestStepper
+              label="Adults"
+              name="adults"
+              initial={2}
+              disabled={!attending}
+              invalid={guestCountError}
+              onAdjust={() => setGuestCountError(false)}
+            />
+            <GuestStepper
+              label="Children"
+              name="kids"
+              initial={0}
+              disabled={!attending}
+              invalid={guestCountError}
+              onAdjust={() => setGuestCountError(false)}
+            />
+          </div>
 
-            <pre className="p-4 rounded-2xl bg-[#fff8ea] border border-[#e3bf75]/50 text-xs sm:text-sm font-semibold text-[#2e221d] whitespace-pre-wrap break-words font-sans">
-              {reply}
-            </pre>
+          {guestCountError && (
+            <p className="text-xs font-extrabold text-[#9E3359]" role="alert">
+              Please include at least one adult or child who will attend.
+            </p>
+          )}
 
+          <div>
+            <label
+              htmlFor="guest-message"
+              className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A7366] mb-1.5"
+            >
+              Message for {settings.nickname} <span className="normal-case font-semibold">(optional)</span>
+            </label>
+            <textarea
+              id="guest-message"
+              name="message"
+              rows={3}
+              maxLength={500}
+              placeholder={`Write a birthday & christening wish for ${settings.nickname}...`}
+              className="w-full px-4 py-2.5 rounded-xl bg-[#FAF4E8]/65 border border-[#E6D7C3] text-sm sm:text-base font-semibold text-[#2B1F1A] placeholder:text-[#8A7366]/60 focus:bg-white focus:outline-none focus:border-[#C94B77] resize-y transition-colors"
+            />
+          </div>
+
+          {submitError && (
+            <p className="text-xs font-extrabold text-[#9E3359]" role="alert">
+              {submitError}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 rounded-full bg-[#C94B77] hover:bg-[#9E3359] text-[#FFFBF4] font-extrabold text-sm sm:text-base shadow-[0_10px_22px_-8px_rgba(158,51,89,0.5)] active:scale-[0.98] disabled:opacity-65 transition-[background-color,transform]"
+          >
+            <span>{saving ? "Saving your RSVP..." : "Confirm Attendance"}</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </fieldset>
+      </form>
+
+      {reply && (
+        <div className="pt-5 space-y-4 text-center">
+          <div className="w-12 h-12 rounded-full bg-[#E4EFDC] text-[#2F5A35] flex items-center justify-center mx-auto">
+            <Check className="w-6 h-6 stroke-[2.5]" />
+          </div>
+          <div>
+            <h3 ref={replyHeadingRef} tabIndex={-1} className="font-editorial text-2xl font-semibold text-[#2B1F1A]">
+              Thank You!
+            </h3>
+            <p className="text-xs sm:text-sm font-semibold text-[#6B564B] mt-1">
+              Your RSVP has been saved for {eventConfig.rsvp.hostsLabel}.
+            </p>
+          </div>
+
+          <pre className="p-4 rounded-2xl bg-[#FAF4E8] border border-[#EADCC8] text-xs sm:text-sm font-semibold text-[#2B1F1A] whitespace-pre-wrap break-words font-sans text-left">
+            {reply}
+          </pre>
+
+          {settings.whatsapp && (
             <a
               href={`https://wa.me/${settings.whatsapp.replace(/^\+/, "")}?text=${encodeURIComponent(reply)}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#2f7d4c] hover:bg-[#25653d] text-white font-extrabold text-sm shadow-sm active:scale-[0.98] transition-[background-color,transform]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#2F7D4C] hover:bg-[#25653D] text-white font-extrabold text-sm shadow-sm active:scale-[0.98] transition-[background-color,transform]"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Share copy on WhatsApp</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
+          )}
 
-            <div className="flex items-center gap-5 pt-1 text-xs font-extrabold text-[#9e3359]">
-              <button type="button" onClick={copyReply} className="inline-flex items-center gap-1.5 hover:underline">
-                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Copy reply</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setReply("");
-                  window.requestAnimationFrame(() => guestNameRef.current?.focus());
-                }}
-                className="hover:underline"
-              >
-                Edit reply
-              </button>
-              {copyStatus && (
-                <span className="text-[#645147] font-semibold" role="status">
-                  {copyStatus}
-                </span>
-              )}
-            </div>
+          <div className="flex items-center justify-center gap-5 pt-1 text-xs font-extrabold text-[#9E3359]">
+            <button type="button" onClick={copyReply} className="inline-flex items-center gap-1.5 hover:underline">
+              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Copy reply</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setReply("");
+                window.requestAnimationFrame(() => guestNameRef.current?.focus());
+              }}
+              className="hover:underline"
+            >
+              Edit reply
+            </button>
+            {copyStatus && (
+              <span className="text-[#6B564B] font-semibold" role="status">
+                {copyStatus}
+              </span>
+            )}
           </div>
-        )}
-      </motion.div>
+        </div>
+      )}
     </div>
   );
 }

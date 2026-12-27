@@ -24,6 +24,7 @@ html {
   color: var(--ink);
   background-color: var(--paper);
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -33,6 +34,7 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -42,9 +44,14 @@ h3,
   font-family: var(--font-display), system-ui, sans-serif;
 }
 
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -55,6 +62,60 @@ a {
 ::selection {
   background: var(--sun);
   color: var(--ink);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track-left,
+.marquee-wrap:hover .marquee-track-right,
+.marquee-wrap:active .marquee-track-left,
+.marquee-wrap:active .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+  }
 }
 
 /* Soft hand-painted paper grain overlay */

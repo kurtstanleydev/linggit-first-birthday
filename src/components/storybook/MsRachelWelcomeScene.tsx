@@ -2,139 +2,133 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CalendarDays, MapPin, Hand } from "lucide-react";
+import { CalendarDays, MapPin, Hand } from "lucide-react";
 import type { formatInvitation, InvitationSettings } from "@/lib/invitation-settings";
 import { audioController } from "@/lib/audio";
 
 interface MsRachelWelcomeSceneProps {
   settings: InvitationSettings;
   dates: ReturnType<typeof formatInvitation>;
-  onNext: () => void;
-  onJumpTo: (index: number) => void;
 }
-
-const hiLines = [
-  "Hi, friends! Can you hold up one finger? Look who’s turning ONE!",
-  "Yay! You did it! Put your hands in the air for Linggit’s big day!",
-  "I’m so excited to show you the dress code and where the party is!",
-];
 
 export function MsRachelWelcomeScene({
   settings,
   dates,
-  onNext,
-  onJumpTo,
 }: MsRachelWelcomeSceneProps) {
   const prefersReducedMotion = useReducedMotion();
   const [hiIndex, setHiIndex] = useState(0);
   const [jumping, setJumping] = useState(false);
 
+  const hiLines = [
+    settings.welcomeMessage,
+    `Yay! Put your hands in the air for ${settings.nickname}’s 1st birthday and christening!`,
+    "I’m so excited to show you the Ms. Rachel outfit palette and where we’re celebrating!",
+  ];
+
   function waveBack() {
     audioController.playSparkle();
     setJumping(true);
     setHiIndex((prev) => (prev + 1) % hiLines.length);
-    window.setTimeout(() => setJumping(false), 620);
+    window.setTimeout(() => setJumping(false), 540);
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-10 min-h-[70vh]">
-      {/* Left: Frameless Ms. Rachel Sticker Cutout Popping Up From Behind the Meadow Hills */}
-      <div className="relative flex flex-col items-center lg:w-[46%]">
+    <div className="w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-6 lg:gap-10 min-h-[calc(100svh-164px)]">
+      {/* Left/Top: Compact Mobile Ms. Rachel Sticker Cutout */}
+      <div className="relative flex flex-col items-center lg:w-[42%]">
         <motion.button
           type="button"
           onClick={waveBack}
           aria-label="Tap Ms. Rachel to wave hello"
-          initial={prefersReducedMotion ? false : { y: 180, scale: 0.78, opacity: 0 }}
+          initial={prefersReducedMotion ? false : { y: 40, scale: 0.94, opacity: 0 }}
           animate={
             jumping
-              ? { y: [0, -28, 0], rotate: [-4, 5, -3, 0], scale: [1, 1.06, 1], opacity: 1 }
+              ? { y: [0, -20, 0], rotate: [-4, 5, -3, 0], scale: [1, 1.05, 1], opacity: 1 }
               : prefersReducedMotion
                 ? { y: 0, scale: 1, opacity: 1 }
                 : {
-                    y: [0, -8, 0],
-                    rotate: [-2.2, 2.2, -2.2],
+                    y: [0, -6, 0],
+                    rotate: [-1.8, 1.8, -1.8],
                     scale: 1,
                     opacity: 1,
                   }
           }
           transition={
             jumping
-              ? { duration: 0.58, ease: "easeOut" }
+              ? { duration: 0.5, ease: "easeOut" }
               : {
                   y: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
                   rotate: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-                  opacity: { duration: 0.35 },
-                  scale: { type: "spring", stiffness: 220, damping: 16 },
+                  opacity: { duration: 0.28 },
+                  scale: { duration: 0.28, ease: [0.23, 1, 0.32, 1] },
                 }
           }
-          className="relative w-[270px] sm:w-[340px] lg:w-[390px] aspect-square cursor-pointer group focus-visible:outline-offset-4"
+          className="relative w-[156px] sm:w-[270px] lg:w-[360px] aspect-square cursor-pointer group focus-visible:outline-offset-4 active:scale-[0.97]"
         >
           <img
             src="/images/cutouts/ms-rachel-cutout.png"
             alt="Ms. Rachel smiling and waving"
-            className="w-full h-full object-contain drop-shadow-[0_18px_24px_rgba(46,34,29,0.22)] transition-transform duration-200 group-hover:scale-[1.03]"
+            className="w-full h-full object-contain drop-shadow-[0_14px_20px_rgba(46,34,29,0.2)] transition-transform duration-200 group-hover:scale-[1.03]"
           />
-          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border-2 border-[#f48fb1] text-xs font-extrabold text-[#9e3359] shadow-md whitespace-nowrap">
-            <Hand className="w-3.5 h-3.5 text-[#c94b77]" aria-hidden="true" />
-            <span>Tap Ms. Rachel!</span>
+          <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-[#f48fb1] text-[11px] font-extrabold text-[#9e3359] shadow-xs whitespace-nowrap">
+            <Hand className="w-3 h-3 text-[#c94b77]" aria-hidden="true" />
+            <span>Tap Ms. Rachel</span>
           </span>
         </motion.button>
       </div>
 
-      {/* Right: Floating Comic Speech Bubble + Airy Ribbon Details (Zero Boxy SaaS Cards!) */}
-      <div className="flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-5 max-w-lg">
-        {/* Big Cartoon Speech Bubble */}
+      {/* Right/Bottom: Speech Bubble + Unified Event Ticket + Actions */}
+      <div className="w-full flex-1 flex flex-col items-center lg:items-start text-center lg:text-left gap-3 sm:gap-4 max-w-lg">
         <motion.div
           key={hiIndex}
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.86, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 280, damping: 20 }}
-          className="relative bg-white rounded-[2rem] border-[3px] border-[#c94b77]/35 px-6 sm:px-7 py-5 shadow-[0_14px_30px_-10px_rgba(158,51,89,0.22)]"
+          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          className="relative w-full bg-white/96 rounded-[1.5rem] sm:rounded-[2rem] border-2 border-[#c94b77]/30 px-4 sm:px-7 py-3.5 sm:py-5 shadow-[0_10px_24px_-10px_rgba(158,51,89,0.2)]"
         >
-          <p className="font-storybook text-2xl sm:text-3xl font-bold text-[#2e221d] leading-snug">
-            “{hiIndex === 0 ? settings.welcomeMessage : hiLines[hiIndex]}”
+          <p className="font-storybook text-lg sm:text-2xl lg:text-3xl font-bold text-[#2e221d] leading-snug">
+            “{hiLines[hiIndex]}”
           </p>
-          {/* Tail pointing left on desktop, up on mobile */}
           <span
             aria-hidden="true"
-            className="hidden lg:block absolute top-1/2 -left-3.5 -translate-y-1/2 w-6 h-6 bg-white rotate-45 border-l-[3px] border-b-[3px] border-[#c94b77]/35"
+            className="hidden lg:block absolute top-1/2 -left-3 -translate-y-1/2 w-5 h-5 bg-white rotate-45 border-l-2 border-b-2 border-[#c94b77]/30"
           />
           <span
             aria-hidden="true"
-            className="lg:hidden absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 bg-white rotate-45 border-l-[3px] border-t-[3px] border-[#c94b77]/35"
+            className="lg:hidden absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l-2 border-t-2 border-[#c94b77]/30"
           />
         </motion.div>
 
-        {/* Airy Floating Info Pills (Instead of heavy card boxes) */}
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/92 backdrop-blur-sm border-2 border-[#fbe07b] shadow-sm text-xs sm:text-sm font-extrabold text-[#2e221d]">
-            <CalendarDays className="w-4 h-4 text-[#c94b77] shrink-0" aria-hidden="true" />
-            <span>{dates.displayDate}</span>
-          </span>
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/92 backdrop-blur-sm border-2 border-[#7bc0e3]/70 shadow-sm text-xs sm:text-sm font-extrabold text-[#2e221d]">
-            <MapPin className="w-4 h-4 text-[#256f9e] shrink-0" aria-hidden="true" />
-            <span>{settings.venueName}</span>
-          </span>
-        </div>
-
-        {/* Big Playful Action Pills */}
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-          <button
-            type="button"
-            onClick={onNext}
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-[#c94b77] hover:bg-[#9e3359] text-[#fffbf2] font-storybook text-base sm:text-lg font-bold shadow-[0_10px_22px_-6px_rgba(158,51,89,0.5)] active:scale-95 transition-[background-color,transform]"
-          >
-            <span>See the outfit palette!</span>
-            <ArrowRight className="w-5 h-5" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onJumpTo(6)}
-            className="px-5 py-4 rounded-full bg-white/90 hover:bg-white border-2 border-[#256f9e]/30 text-[#256f9e] font-extrabold text-sm shadow-sm active:scale-95 transition-[background-color,transform]"
-          >
-            Jump to RSVP
-          </button>
+        {/* Unified Scannable Mobile Ticket Card */}
+        <div className="w-full rounded-2xl bg-white/92 backdrop-blur-md border border-[#e3bf75]/75 shadow-sm divide-y divide-[#2e221d]/8 text-left">
+          <div className="flex items-center gap-3 px-4 py-2.5">
+            <span className="w-9 h-9 rounded-xl bg-[#fadce6]/80 text-[#9e3359] flex items-center justify-center shrink-0">
+              <CalendarDays className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-extrabold text-[#2e221d] truncate">
+                {dates.displayDate}
+              </p>
+              <p className="text-[11px] sm:text-xs font-bold text-[#645147] truncate">
+                {dates.displayTime}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 px-4 py-2.5">
+            <span className="w-9 h-9 rounded-xl bg-[#d6eefa]/90 text-[#256f9e] flex items-center justify-center shrink-0">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-extrabold text-[#2e221d] truncate">
+                {settings.venueName}
+              </p>
+              {settings.hall && (
+                <p className="text-[11px] sm:text-xs font-bold text-[#645147] truncate">
+                  {settings.hall}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
