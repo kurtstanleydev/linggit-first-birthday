@@ -13,6 +13,7 @@ import {
 import { eventConfig } from "@/config/event-config";
 import type { formatInvitation, InvitationSettings } from "@/lib/invitation-settings";
 import { audioController } from "@/lib/audio";
+import { KeepsakePass } from "./KeepsakePass";
 
 interface RsvpSceneProps {
   settings: InvitationSettings;
@@ -128,6 +129,12 @@ export function RsvpScene({ settings, dates }: RsvpSceneProps) {
   const prefersReducedMotion = useReducedMotion();
   const [attending, setAttending] = useState(true);
   const [reply, setReply] = useState("");
+  const [savedSummary, setSavedSummary] = useState<{
+    name: string;
+    attending: boolean;
+    adults: number;
+    childrenCount: number;
+  } | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
   const [guestCountError, setGuestCountError] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -238,6 +245,7 @@ export function RsvpScene({ settings, dates }: RsvpSceneProps) {
           .catch(() => {});
       }
 
+      setSavedSummary({ name, attending, adults, childrenCount: children });
       setReply(lines.join("\n"));
       setCopyStatus("");
     } catch (cause) {
@@ -405,23 +413,16 @@ export function RsvpScene({ settings, dates }: RsvpSceneProps) {
         </fieldset>
       </form>
 
-      {reply && (
+      {reply && savedSummary && (
         <div className="pt-5 space-y-4 text-center">
-          <div className="w-12 h-12 rounded-full bg-[#E4EFDC] text-[#2F5A35] flex items-center justify-center mx-auto">
-            <Check className="w-6 h-6 stroke-[2.5]" />
-          </div>
-          <div>
-            <h3 ref={replyHeadingRef} tabIndex={-1} className="font-editorial text-2xl font-semibold text-[#2B1F1A]">
-              Thank You!
-            </h3>
-            <p className="text-xs sm:text-sm font-semibold text-[#6B564B] mt-1">
-              Your RSVP has been saved for {eventConfig.rsvp.hostsLabel}.
-            </p>
-          </div>
-
-          <pre className="p-4 rounded-2xl bg-[#FAF4E8] border border-[#EADCC8] text-xs sm:text-sm font-semibold text-[#2B1F1A] whitespace-pre-wrap break-words font-sans text-left">
-            {reply}
-          </pre>
+          <KeepsakePass
+            guestName={savedSummary.name}
+            attending={savedSummary.attending}
+            adults={savedSummary.adults}
+            childrenCount={savedSummary.childrenCount}
+            settings={settings}
+            dates={dates}
+          />
 
           {settings.whatsapp && (
             <a
