@@ -486,8 +486,8 @@ export function EditorialInvitation({ settings, dates, hidden, photoSrc, onRepla
               <div><strong>Potty Tinay</strong><p>One of {settings.nickname}’s favorites from Songs for Littles.</p></div>
             </div>
             <dl className="milestones">
-              {milestones.stats.slice(1, 3).map(({ label, value }) => (
-                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              {milestones.months.slice(0, 2).map(({ monthLabel, title }) => (
+                <div key={monthLabel}><dt>{monthLabel}</dt><dd>{title}</dd></div>
               ))}
             </dl>
           </div>

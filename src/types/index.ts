@@ -6,11 +6,12 @@ export interface PaletteColor {
   recommendedFor: string;
 }
 
-export interface MilestoneItem {
-  icon: string;
-  label: string;
-  value: string;
-  description?: string;
+export interface MonthlyMilestone {
+  id: string;
+  monthLabel: string;
+  title: string;
+  caption: string;
+  photoSrc?: string;
 }
 
 export interface EventProgramItem {
@@ -25,6 +26,7 @@ export interface EventConfig {
     fullName: string;
     nickname: string;
     turningAge: number;
+    occasion: string;
     tagline: string;
     photoPlaceholder: string;
   };
@@ -33,7 +35,7 @@ export interface EventConfig {
     displayDate: string;
     time: string;
     displayTime: string;
-    calendarStartDate: string; // ISO format for calendar export
+    calendarStartDate: string;
     calendarEndDate: string;
   };
   venue: {
@@ -53,22 +55,16 @@ export interface EventConfig {
   };
   milestones: {
     subtitle: string;
-    favorites: {
-      songAndShow: string;
-      toy: string;
-      snack: string;
-      activity: string;
-    };
-    stats: MilestoneItem[];
-    quote: string;
+    months: MonthlyMilestone[];
   };
   program: EventProgramItem[];
   rsvp: {
     deadline: string;
+    hostsLabel: string;
     contactPersons: {
       name: string;
       role: string;
-      phone: string;
+      phone?: string;
       messengerUrl?: string;
       whatsappNumber?: string;
     }[];

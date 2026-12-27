@@ -1,4 +1,5 @@
 import type { formatInvitation, InvitationSettings } from "@/lib/invitation-settings";
+import { eventConfig } from "@/config/event-config";
 
 function foldCalendarLine(line: string) {
   const encoder = new TextEncoder();
@@ -30,13 +31,13 @@ export function downloadBirthdayCalendar(
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Linggit//First Birthday Storybook//EN",
+    "PRODID:-//Yishen//First Birthday and Christening//EN",
     "BEGIN:VEVENT",
-    "UID:linggit-first-birthday@storybook-invitation",
+    "UID:yishen-first-birthday-christening@storybook-invitation",
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
     `DTSTART:${dates.calendarStart}`,
     `DTEND:${dates.calendarEnd}`,
-    `SUMMARY:${escape(`${settings.nickname}’s 1st Birthday Celebration`)}`,
+    `SUMMARY:${escape(`${eventConfig.celebrant.fullName} — ${eventConfig.celebrant.occasion}`)}`,
     `LOCATION:${escape(`${settings.venueName}, ${settings.address}`)}`,
     `DESCRIPTION:${escape(`Dress code: ${settings.dressHeading} — ${settings.dressIntro}`)}`,
     "END:VEVENT",
@@ -50,7 +51,7 @@ export function downloadBirthdayCalendar(
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${settings.nickname.toLowerCase().replace(/\s+/g, "-")}-first-birthday.ics`;
+  link.download = `${settings.nickname.toLowerCase().replace(/\s+/g, "-")}-birthday-christening.ics`;
   document.body.append(link);
   link.click();
   link.remove();

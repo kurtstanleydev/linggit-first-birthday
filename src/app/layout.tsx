@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Fraunces, Fredoka, Nunito } from "next/font/google";
 import { eventConfig } from "@/config/event-config";
 import "./globals.css";
+
+const editorial = Fraunces({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-editorial",
+  display: "swap",
+});
 
 const display = Fredoka({
   subsets: ["latin"],
@@ -17,8 +24,9 @@ const body = Nunito({
   display: "swap",
 });
 
-const title = `${eventConfig.celebrant.nickname} Turns One!`;
-const description = "Open Linggit’s Ms. Rachel storybook invitation for party details, outfit palette, directions, and RSVP.";
+const title = `${eventConfig.celebrant.fullName} — ${eventConfig.celebrant.occasion}`;
+const description =
+  "Open Yishen Konstantina De Dios’s 1st Birthday & Christening invitation for party details, Ms. Rachel outfit palette, directions, and RSVP.";
 
 export const metadata: Metadata = {
   title,
@@ -28,12 +36,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#FFFBF2",
+  themeColor: "#FFFBF4",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${editorial.variable} ${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

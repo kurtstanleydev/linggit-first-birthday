@@ -19,8 +19,8 @@ const mediaSlots: { key: MediaSlot; title: string; subtitle: string; hint: strin
   {
     key: "portrait",
     title: "Birthday portrait",
-    subtitle: "Shown in Baby Linggit’s reveal scene.",
-    hint: "Portrait photos work best. Falls back to the Linggit sticker cutout.",
+    subtitle: "Shown in Yishen’s reveal scene.",
+    hint: "Portrait photos work best. Falls back to the birthday sticker cutout.",
   },
   {
     key: "cover",
@@ -293,7 +293,7 @@ export function InvitationFormSections({
       <SectionPanel
         id="schedule"
         title="Party program"
-        description="Build the celebration timeline shown beside Potty Tinay and the birthday cake."
+        description="Build the celebration timeline shown beside the monthly milestones and birthday cake."
         hidden={section !== "schedule"}
       >
         <div className="space-y-2.5" data-setting="program">
@@ -369,7 +369,7 @@ export function InvitationFormSections({
         hidden={section !== "contact"}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {field("deadline", "RSVP deadline", { type: "date" })}
+          {field("deadline", "RSVP deadline (optional)", { type: "date", optional: true })}
           {field("whatsapp", "Host WhatsApp number with country code", {
             type: "tel",
             limit: 16,

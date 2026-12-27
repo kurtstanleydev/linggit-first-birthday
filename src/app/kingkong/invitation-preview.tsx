@@ -340,11 +340,6 @@ export function InvitationPreview({
                 <div className="flex items-center justify-between gap-2 px-1">
                   <div className="flex items-center gap-2">
                     <img
-                      src="/images/cutouts/potty-tinay-cutout.png"
-                      alt="Potty Tinay"
-                      className="w-12 h-12 object-contain drop-shadow-sm"
-                    />
-                    <img
                       src="/images/cutouts/birthday-cake-cutout.png"
                       alt="First birthday cake"
                       className="w-12 h-12 object-contain drop-shadow-sm"
@@ -394,10 +389,10 @@ export function InvitationPreview({
                 <div className="rounded-2xl bg-white/95 border border-[#e7dcc8] p-4 space-y-3 shadow-sm text-center">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d6eefa] text-[#256f9e] text-[11px] font-extrabold">
                     <MailCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    RSVP by {dateLabel(draft.deadline)}
+                    {draft.deadline ? `RSVP by ${dateLabel(draft.deadline)}` : "1st Birthday & Christening"}
                   </span>
                   <h4 className="font-storybook text-xl font-bold text-[#2e221d]">
-                    Save {draft.nickname || "Linggit"}’s seat!
+                    Save {draft.nickname || "Yishen"}’s seat!
                   </h4>
                   <p className="text-xs font-semibold text-[#645147] leading-relaxed">
                     {draft.whatsapp

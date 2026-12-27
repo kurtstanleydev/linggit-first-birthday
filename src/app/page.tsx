@@ -19,7 +19,7 @@ const getSettings = cache(async () => {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const title = `${settings.nickname} Turns One!`;
+  const title = `${eventConfig.celebrant.fullName} — ${eventConfig.celebrant.occasion}`;
   return {
     title,
     description: settings.coverIntro,

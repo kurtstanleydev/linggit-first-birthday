@@ -34,12 +34,12 @@ export const invitationSettingsSchema = z.object({
     title: text(100),
     description: optional(250),
   })).max(14),
-  deadline: z.iso.date(),
+  deadline: z.iso.date().or(z.literal("")),
   whatsapp: z.string().trim().regex(/^(?:\+?[1-9]\d{7,14})?$/, "Enter a number with its country code."),
   media: z.object({ portrait: photo, cover: photo, music: recording }),
 }).refine((settings) => settings.end > settings.start, {
   path: ["end"], message: "The end time must be after the start time.",
-}).refine((settings) => settings.deadline <= settings.date, {
+}).refine((settings) => !settings.deadline || settings.deadline <= settings.date, {
   path: ["deadline"], message: "The RSVP deadline must be on or before the event date.",
 });
 
@@ -50,23 +50,28 @@ export const MAX_MEDIA_BYTES = 4 * 1024 * 1024;
 
 export const defaultInvitationSettings: InvitationSettings = {
   nickname: eventConfig.celebrant.nickname,
-  coverIntro: "Come celebrate one happy year of our little sunshine.",
-  welcomeMessage: "Can you hold up one finger? That’s how old Linggit is turning! Here’s what to wear and where to find us.",
+  coverIntro: eventConfig.celebrant.tagline,
+  welcomeMessage:
+    "Hi, friends! Can you hold up one finger? Yishen is turning ONE and celebrating her christening too! Here’s what to wear and where to find us.",
   date: eventConfig.event.date,
-  start: "14:00",
-  end: "18:00",
-  timeNote: "Party starts promptly at 2:30 PM",
+  start: "09:00",
+  end: "14:00",
+  timeNote: "Starts at 9:00 AM • Exact schedule to follow",
   venueName: eventConfig.venue.name,
   hall: eventConfig.venue.hallOrArea,
   address: eventConfig.venue.address,
   landmarks: eventConfig.venue.landmarks,
   mapsUrl: eventConfig.venue.googleMapsUrl,
   wazeUrl: eventConfig.venue.wazeUrl,
-  dressHeading: "Come in cozy neutrals.",
-  dressIntro: "Think linen shirts, cotton polos, and airy sundresses in soft earth tones.",
-  swatches: eventConfig.dressCode.colors.map(({ name, hex, recommendedFor }) => ({ name, hex, tip: recommendedFor })),
-  program: eventConfig.program.map(({ time, title, description }) => ({ time, title, description: description ?? "" })),
-  deadline: "2026-11-30",
+  dressHeading: "Wear Ms. Rachel’s palette!",
+  dressIntro: eventConfig.dressCode.description,
+  swatches: eventConfig.dressCode.colors.map(({ name, hex, recommendedFor }) => ({
+    name,
+    hex,
+    tip: recommendedFor,
+  })),
+  program: [],
+  deadline: "",
   whatsapp: "",
   media: { portrait: "", cover: "", music: "" },
 };
@@ -85,11 +90,13 @@ const calendarTime = (date: Date) => date.toISOString().replace(/[-:]/g, "").rep
 export function formatInvitation(settings: InvitationSettings) {
   const start = localDate(settings.date, settings.start);
   const end = localDate(settings.date, settings.end);
-  const note = settings.timeNote ? ` (${settings.timeNote})` : "";
+  const displayTime = settings.timeNote
+    ? settings.timeNote
+    : `${timeFormat.format(start)} - ${timeFormat.format(end)}`;
   return {
     displayDate: dateWithWeekday.format(start),
-    displayTime: `${timeFormat.format(start)} - ${timeFormat.format(end)}${note}`,
-    displayDeadline: dateWithoutWeekday.format(localDate(settings.deadline)),
+    displayTime,
+    displayDeadline: settings.deadline ? dateWithoutWeekday.format(localDate(settings.deadline)) : "",
     calendarStart: calendarTime(start),
     calendarEnd: calendarTime(end),
   };
