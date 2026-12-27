@@ -4,6 +4,7 @@ out/
 build/
 dist/
 *.tsbuildinfo
+.local-rsvps.json
 
 # Dependencies
 node_modules/

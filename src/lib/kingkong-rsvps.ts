@@ -1,20 +1,50 @@
 import { createHash, randomUUID } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 import { storageConfigured, storageRevision } from "@/lib/kingkong-store";
 import type { RsvpEntry, RsvpFields } from "@/lib/rsvp";
 
 const path = "kingkong/rsvps.json";
+const localDevStorePath = join(process.cwd(), ".local-rsvps.json");
 type StoredEntry = RsvpEntry & { owner?: string };
 
 export class RsvpOwnershipError extends Error {}
 export class RsvpNotFoundError extends Error {}
 
+function useLocalDevFallback() {
+  return !storageConfigured() && process.env.NODE_ENV !== "production";
+}
+
 async function readEntries() {
+  if (useLocalDevFallback()) {
+    try {
+      const raw = await readFile(localDevStorePath, "utf8");
+      const entries: StoredEntry[] = JSON.parse(raw);
+      return { entries: Array.isArray(entries) ? entries : [], revision: "local" };
+    } catch {
+      return { entries: [] as StoredEntry[], revision: "local" };
+    }
+  }
   if (!storageConfigured()) throw new Error("RSVP storage is unavailable.");
   const file = await get(path, { access: "private", useCache: false });
   if (!file?.stream) return { entries: [] as StoredEntry[], revision: "" };
   const entries: StoredEntry[] = await new Response(file.stream).json();
   return { entries, revision: storageRevision(file.blob.etag) };
+}
+
+async function writeEntries(updated: StoredEntry[], revision: string) {
+  if (useLocalDevFallback()) {
+    await writeFile(localDevStorePath, JSON.stringify(updated, null, 2), "utf8");
+    return;
+  }
+  await put(path, JSON.stringify(updated), {
+    access: "private",
+    contentType: "application/json",
+    addRandomSuffix: false,
+    allowOverwrite: Boolean(revision),
+    ifMatch: revision || undefined,
+  });
 }
 
 function publicEntry(entry: StoredEntry): RsvpEntry {
@@ -51,10 +81,7 @@ export async function saveRsvp(fields: RsvpFields, options: { id?: string; editK
     };
     const updated = existing ? entries.map((item) => item.id === id ? entry : item) : [...entries, entry];
     try {
-      await put(path, JSON.stringify(updated), {
-        access: "private", contentType: "application/json", addRandomSuffix: false,
-        allowOverwrite: Boolean(revision), ifMatch: revision || undefined,
-      });
+      await writeEntries(updated, revision);
       return publicEntry(entry);
     } catch (error) {
       const competingCreate = !revision && (await readEntries().catch(() => null))?.revision;
@@ -71,10 +98,7 @@ export async function deleteRsvp(id: string) {
     if (!entries.some((entry) => entry.id === id)) throw new RsvpNotFoundError();
     const updated = entries.filter((entry) => entry.id !== id);
     try {
-      await put(path, JSON.stringify(updated), {
-        access: "private", contentType: "application/json", addRandomSuffix: false,
-        allowOverwrite: Boolean(revision), ifMatch: revision || undefined,
-      });
+      await writeEntries(updated, revision);
       return;
     } catch (error) {
       if (!(error instanceof BlobPreconditionFailedError)) throw error;
