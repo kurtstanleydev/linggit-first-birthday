@@ -156,25 +156,25 @@ function ReplyEditor({
       }}
     >
       <form className="flex flex-col min-h-full" method="post" onSubmit={submit}>
-        <header className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[#e7dcc8] bg-[#fffbf2]">
+        <header className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[#EFE5D6] bg-[#FFFBF4]">
           <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#9e3359]">
-              Guest response
+            <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#9E3359]">
+              Guest Response
             </span>
             <h3
               id="reply-editor-title"
               tabIndex={-1}
-              className="font-storybook text-2xl font-bold text-[#2e221d] mt-0.5 focus:outline-none"
+              className="font-editorial text-2xl font-semibold text-[#2C221E] tracking-tight mt-0.5 focus:outline-none"
             >
               {entry ? "Edit reply" : "Record a reply"}
             </h3>
-            <p className="text-xs font-semibold text-[#645147] mt-1">
+            <p className="text-xs font-medium text-[#7D6A5E] mt-1">
               {entry ? entry.name : "Add a response received outside the invitation."}
             </p>
           </div>
           <button
             type="button"
-            className="w-10 h-10 rounded-full bg-white border border-[#dfd2be] text-[#2e221d] hover:bg-[#fadce6] hover:border-[#c94b77]/40 flex items-center justify-center shrink-0 transition-colors"
+            className="w-9 h-9 rounded-xl bg-white border border-[#E2D3BC] text-[#2C221E] hover:bg-[#F8EAEF] hover:border-[#9E3359]/30 flex items-center justify-center shrink-0 transition-colors"
             aria-label="Close reply editor"
             disabled={pending}
             onClick={onCancel}
@@ -279,14 +279,14 @@ function ReplyEditor({
           )}
         </fieldset>
 
-        <footer className="sticky bottom-0 px-6 py-4 border-t border-[#e7dcc8] bg-[#fffbf2] flex flex-wrap items-center justify-between gap-2.5">
+        <footer className="sticky bottom-0 px-6 py-4 border-t border-[#EFE5D6] bg-[#FFFBF4] flex flex-wrap items-center justify-between gap-2.5">
           <div>
             {entry && (
               <button
                 type="button"
                 onClick={() => void handleDelete()}
                 disabled={pending}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full hover:bg-[#fadce6]/70 text-xs font-extrabold text-[#9e3359] transition-colors disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl hover:bg-[#F8EAEF] text-xs font-bold text-[#9E3359] transition-colors disabled:opacity-45"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 Delete reply
@@ -298,14 +298,14 @@ function ReplyEditor({
               type="button"
               onClick={onCancel}
               disabled={pending}
-              className="min-h-[42px] px-4 rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] text-xs font-extrabold text-[#2e221d] transition-colors"
+              className="min-h-[42px] px-4 rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={pending}
-              className="min-h-[42px] px-5 rounded-full bg-[#c94b77] hover:bg-[#9e3359] text-xs font-extrabold text-[#fffbf2] shadow-sm transition-colors disabled:opacity-50"
+              className="min-h-[42px] px-5 rounded-xl bg-[#9E3359] hover:bg-[#862849] text-xs font-bold text-[#FFFBF4] shadow-sm transition-colors disabled:opacity-50"
             >
               {pending ? "Saving…" : "Save reply"}
             </button>
@@ -452,7 +452,7 @@ export function GuestBoard({
             type="button"
             disabled={loading}
             onClick={onRefresh}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] text-xs font-extrabold text-[#2e221d] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             {loading ? "Refreshing…" : "Refresh"}
@@ -462,9 +462,9 @@ export function GuestBoard({
             type="button"
             disabled={!visible.length}
             onClick={() => downloadCsv(visible)}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] text-xs font-extrabold text-[#2e221d] transition-colors disabled:opacity-45"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-45"
           >
-            <ArrowDownToLine className="w-3.5 h-3.5 text-[#9e3359]" aria-hidden="true" />
+            <ArrowDownToLine className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
             Export CSV
           </button>
         </div>
@@ -573,7 +573,7 @@ export function GuestBoard({
                       type="button"
                       aria-label={`Edit reply from ${entry.name}`}
                       onClick={() => setEditor(entry)}
-                      className="inline-flex items-center justify-center min-h-[34px] px-3.5 rounded-full bg-white hover:bg-[#fadce6]/60 border border-[#dfd2be] text-xs font-extrabold text-[#9e3359] transition-colors"
+                      className="inline-flex items-center justify-center min-h-[34px] px-3.5 rounded-xl bg-white hover:bg-[#F8EAEF] border border-[#E2D3BC] text-xs font-bold text-[#9E3359] transition-colors"
                     >
                       Edit
                     </button>

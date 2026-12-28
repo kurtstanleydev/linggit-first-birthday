@@ -1,14 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Clock, ImagePlus, MailCheck, MapPin, Music2, Palette, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Clock, FileText, ImagePlus, MailCheck, MapPin, Music2, Palette, Plus, Trash2 } from "lucide-react";
 import { invitationMediaUrl, type InvitationSettings, type MediaSlot } from "@/lib/invitation-settings";
 import { invitationSections, type InvitationSection } from "./invitation-preview";
 
 export type TextKey = Exclude<keyof InvitationSettings, "swatches" | "program" | "media">;
 
-const sectionIcons: Record<InvitationSection, typeof Sparkles> = {
-  details: Sparkles,
+const sectionIcons: Record<InvitationSection, typeof FileText> = {
+  details: FileText,
   location: MapPin,
   outfits: Palette,
   schedule: Clock,
@@ -19,20 +19,20 @@ const mediaSlots: { key: MediaSlot; title: string; subtitle: string; hint: strin
   {
     key: "portrait",
     title: "Birthday portrait",
-    subtitle: "Shown in Yishen’s reveal scene.",
-    hint: "Portrait photos work best. Falls back to the birthday sticker cutout.",
+    subtitle: "Shown in the hero and keepsake pass.",
+    hint: "Vertical 4:5 photos work best. Defaults to Yishen’s fairy portrait.",
   },
   {
     key: "cover",
-    title: "Cover artwork",
+    title: "Envelope backdrop",
     subtitle: "Shown behind the opening envelope cover.",
-    hint: "Wide horizontal artwork works best.",
+    hint: "Soft horizontal imagery works best.",
   },
   {
     key: "music",
     title: "Background music",
-    subtitle: "Plays after guests open the invitation.",
-    hint: "MP3, up to 4 MB. Defaults to the built-in You Are My Sunshine music box.",
+    subtitle: "Plays after guests open the envelope.",
+    hint: "MP3 up to 4 MB. Defaults to the built-in lullaby.",
   },
 ];
 
@@ -53,11 +53,15 @@ function SectionPanel({
     <section
       id={id}
       hidden={hidden}
-      className={hidden ? "hidden" : "rounded-3xl border border-[#e7dcc8] bg-[#fffdf8] p-5 sm:p-6 shadow-sm space-y-5"}
+      className={
+        hidden
+          ? "hidden"
+          : "rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_14px_34px_-24px_rgba(44,34,30,0.16)] space-y-5"
+      }
     >
-      <div className="border-b border-[#e7dcc8]/80 pb-3.5">
-        <h3 className="font-storybook text-xl font-bold text-[#2e221d]">{title}</h3>
-        <p className="text-xs font-semibold text-[#645147] mt-0.5">{description}</p>
+      <div className="border-b border-[#EFE5D6] pb-3.5">
+        <h3 className="font-editorial text-xl font-semibold text-[#2C221E] tracking-tight">{title}</h3>
+        <p className="text-xs font-medium text-[#7D6A5E] mt-1">{description}</p>
       </div>
       {children}
     </section>
@@ -65,7 +69,9 @@ function SectionPanel({
 }
 
 const inputBase =
-  "w-full min-h-[44px] rounded-xl border border-[#dfd2be] bg-white px-3.5 py-2 text-base font-semibold text-[#2e221d] placeholder:text-[#645147]/50 focus:border-[#c94b77] focus:outline-none";
+  "w-full min-h-[46px] rounded-xl border border-[#DFCDAF] bg-white px-3.5 py-2.5 text-sm sm:text-base font-medium text-[#2C221E] placeholder:text-[#9A887C]/70 transition-all focus:border-[#9E3359] focus:ring-4 focus:ring-[#9E3359]/10 focus:outline-none";
+
+const labelClass = "block space-y-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B5A50]";
 
 export function InvitationSectionTabs({
   section,
@@ -85,10 +91,10 @@ export function InvitationSectionTabs({
             type="button"
             aria-pressed={active}
             onClick={() => onSelectSection(id)}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full text-xs font-extrabold border transition-colors ${
+            className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl text-xs font-bold border transition-all ${
               active
-                ? "bg-[#c94b77] border-[#c94b77] text-[#fffbf2] shadow-sm"
-                : "bg-white border-[#dfd2be] text-[#645147] hover:bg-[#f8eed9]/70 hover:text-[#2e221d]"
+                ? "bg-[#9E3359] border-[#9E3359] text-[#FFFBF4] shadow-[0_10px_20px_-10px_rgba(158,51,89,0.5)]"
+                : "bg-[#FFFDF9] border-[#E2D3BC] text-[#6B5A50] hover:bg-[#FAF4E8] hover:text-[#2C221E]"
             }`}
           >
             <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -119,7 +125,7 @@ export function InvitationFormSections({
     return (
       <label
         data-setting={key}
-        className={`block space-y-1.5 text-xs font-extrabold text-[#2e221d] ${options.multiline ? "sm:col-span-2" : ""}`}
+        className={`${labelClass} ${options.multiline ? "sm:col-span-2" : ""}`}
       >
         <span>{label}</span>
         {options.multiline ? (
@@ -129,7 +135,7 @@ export function InvitationFormSections({
             onChange={(event) => onTextChange(key, event.target.value)}
             maxLength={options.limit}
             required={!options.optional}
-            className={`${inputBase} min-h-[88px] py-2.5 resize-y`}
+            className={`${inputBase} min-h-[90px] resize-y`}
           />
         ) : (
           <input
@@ -150,7 +156,7 @@ export function InvitationFormSections({
       <SectionPanel
         id="details"
         title="Cover & party details"
-        description="Customize the opening envelope greeting, celebration date, and Ms. Rachel’s welcome message."
+        description="Edit the celebrant name, event date, timing, and opening invitation message."
         hidden={section !== "details"}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -160,14 +166,14 @@ export function InvitationFormSections({
           {field("end", "End time (Manila)", { type: "time" })}
           {field("timeNote", "Time note", { limit: 150, optional: true })}
           {field("coverIntro", "Cover message", { multiline: true, limit: 180 })}
-          {field("welcomeMessage", "Welcome message", { multiline: true, limit: 450 })}
+          {field("welcomeMessage", "Invitation note", { multiline: true, limit: 450 })}
         </div>
       </SectionPanel>
 
       <SectionPanel
         id="location"
-        title="Venue and directions"
-        description="Update the party address, landmarks, and map navigation links."
+        title="Venue & directions"
+        description="Update the ceremony or reception address, parking notes, and navigation links."
         hidden={section !== "location"}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -182,8 +188,8 @@ export function InvitationFormSections({
 
       <SectionPanel
         id="outfits"
-        title="Dress code"
-        description="Set the guest palette swatches displayed in Ms. Rachel’s wardrobe hanger scene."
+        title="Attire palette"
+        description="Configure the dress-code heading, guidance, and interactive color swatches."
         hidden={section !== "outfits"}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -193,16 +199,16 @@ export function InvitationFormSections({
 
         <div className="space-y-2.5 pt-2" data-setting="swatches">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-[#2e221d]">
-              Color swatches ({draft.swatches.length}/6)
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B5A50]">
+              Color Swatches ({draft.swatches.length}/6)
             </span>
           </div>
           {draft.swatches.map((swatch, index) => (
             <div
               key={index}
-              className="rounded-2xl border border-[#e7dcc8] bg-[#fffbf2] p-3 grid grid-cols-[54px_minmax(0,1fr)_38px] sm:grid-cols-[54px_minmax(0,0.8fr)_minmax(0,1.2fr)_38px] gap-2.5 items-end"
+              className="rounded-xl border border-[#EFE5D6] bg-[#FFFBF4] p-3 grid grid-cols-[54px_minmax(0,1fr)_38px] sm:grid-cols-[54px_minmax(0,0.8fr)_minmax(0,1.2fr)_38px] gap-2.5 items-end"
             >
-              <label data-setting={`swatches.${index}.hex`} className="block space-y-1 text-[11px] font-extrabold text-[#645147]">
+              <label data-setting={`swatches.${index}.hex`} className="block space-y-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6A5E]">
                 <span>Color</span>
                 <input
                   type="color"
@@ -215,17 +221,17 @@ export function InvitationFormSections({
                       ),
                     }))
                   }
-                  className="w-full h-[42px] rounded-xl border border-[#dfd2be] bg-white p-1 cursor-pointer"
+                  className="w-full h-[42px] rounded-xl border border-[#DFCDAF] bg-white p-1 cursor-pointer"
                 />
               </label>
 
-              <label data-setting={`swatches.${index}.name`} className="block space-y-1 text-[11px] font-extrabold text-[#645147]">
+              <label data-setting={`swatches.${index}.name`} className="block space-y-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6A5E]">
                 <span>Name</span>
                 <input
                   required
                   maxLength={32}
                   value={swatch.name}
-                  placeholder="Warm Cream"
+                  placeholder="Soft Cream"
                   onChange={({ target }) =>
                     setDraft((current) => ({
                       ...current,
@@ -234,12 +240,12 @@ export function InvitationFormSections({
                       ),
                     }))
                   }
-                  className="w-full min-h-[42px] rounded-xl border border-[#dfd2be] bg-white px-3 py-1.5 text-sm font-semibold text-[#2e221d] focus:border-[#c94b77] focus:outline-none"
+                  className="w-full min-h-[42px] rounded-xl border border-[#DFCDAF] bg-white px-3 py-1.5 text-sm font-medium text-[#2C221E] focus:border-[#9E3359] focus:outline-none"
                 />
               </label>
 
-              <label data-setting={`swatches.${index}.tip`} className="block space-y-1 text-[11px] font-extrabold text-[#645147] col-span-3 sm:col-span-1">
-                <span>Outfit tip</span>
+              <label data-setting={`swatches.${index}.tip`} className="block space-y-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6A5E] col-span-3 sm:col-span-1">
+                <span>Styling tip</span>
                 <input
                   maxLength={150}
                   value={swatch.tip}
@@ -252,7 +258,7 @@ export function InvitationFormSections({
                       ),
                     }))
                   }
-                  className="w-full min-h-[42px] rounded-xl border border-[#dfd2be] bg-white px-3 py-1.5 text-sm font-semibold text-[#2e221d] focus:border-[#c94b77] focus:outline-none"
+                  className="w-full min-h-[42px] rounded-xl border border-[#DFCDAF] bg-white px-3 py-1.5 text-sm font-medium text-[#2C221E] focus:border-[#9E3359] focus:outline-none"
                 />
               </label>
 
@@ -266,7 +272,7 @@ export function InvitationFormSections({
                     swatches: current.swatches.filter((_, i) => i !== index),
                   }))
                 }
-                className="col-start-3 row-start-1 sm:col-auto sm:row-auto w-[38px] h-[42px] rounded-xl border border-transparent hover:border-[#c94b77]/30 hover:bg-[#fadce6]/60 text-[#9e3359] flex items-center justify-center transition-colors disabled:opacity-35"
+                className="col-start-3 row-start-1 sm:col-auto sm:row-auto w-[38px] h-[42px] rounded-xl border border-transparent hover:border-[#9E3359]/25 hover:bg-[#F8EAEF] text-[#9E3359] flex items-center justify-center transition-colors disabled:opacity-35"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -280,33 +286,33 @@ export function InvitationFormSections({
           onClick={() =>
             setDraft((current) => ({
               ...current,
-              swatches: [...current.swatches, { name: "", hex: "#f5f2eb", tip: "" }],
+              swatches: [...current.swatches, { name: "", hex: "#FAF3E3", tip: "" }],
             }))
           }
-          className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-[#fff8ea] hover:bg-[#fbe07b]/40 border border-[#e3bf75] text-xs font-extrabold text-[#2e221d] transition-colors disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-xl bg-[#FAF4E8] hover:bg-[#F3E8D4] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-45"
         >
-          <Plus className="w-3.5 h-3.5 text-[#9e3359]" aria-hidden="true" />
+          <Plus className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
           Add color
         </button>
       </SectionPanel>
 
       <SectionPanel
         id="schedule"
-        title="Party program"
-        description="Build the celebration timeline shown beside the monthly milestones and birthday cake."
+        title="Program schedule"
+        description="Optional event timeline for the christening and birthday reception."
         hidden={section !== "schedule"}
       >
         <div className="space-y-2.5" data-setting="program">
           {draft.program.map((item, index) => (
             <div
               key={index}
-              className="rounded-2xl border border-[#e7dcc8] bg-[#fffbf2] p-3 grid grid-cols-[minmax(84px,0.5fr)_minmax(0,1fr)_38px] sm:grid-cols-[minmax(96px,0.45fr)_minmax(0,0.9fr)_minmax(0,1.25fr)_38px] gap-2.5 items-end"
+              className="rounded-xl border border-[#EFE5D6] bg-[#FFFBF4] p-3 grid grid-cols-[minmax(84px,0.5fr)_minmax(0,1fr)_38px] sm:grid-cols-[minmax(96px,0.45fr)_minmax(0,0.9fr)_minmax(0,1.25fr)_38px] gap-2.5 items-end"
             >
               {(["time", "title", "description"] as const).map((key) => (
                 <label
                   key={key}
                   data-setting={`program.${index}.${key}`}
-                  className={`block space-y-1 text-[11px] font-extrabold text-[#645147] ${
+                  className={`block space-y-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6A5E] ${
                     key === "description" ? "col-span-3 sm:col-span-1" : ""
                   }`}
                 >
@@ -315,7 +321,7 @@ export function InvitationFormSections({
                     value={item[key]}
                     required={key !== "description"}
                     maxLength={key === "time" ? 26 : key === "title" ? 100 : 250}
-                    placeholder={key === "time" ? "2:30 PM" : key === "title" ? "Sing-along" : "Optional detail"}
+                    placeholder={key === "time" ? "9:00 AM" : key === "title" ? "Christening" : "Optional detail"}
                     onChange={({ target }) =>
                       setDraft((current) => ({
                         ...current,
@@ -324,7 +330,7 @@ export function InvitationFormSections({
                         ),
                       }))
                     }
-                    className="w-full min-h-[42px] rounded-xl border border-[#dfd2be] bg-white px-3 py-1.5 text-sm font-semibold text-[#2e221d] focus:border-[#c94b77] focus:outline-none"
+                    className="w-full min-h-[42px] rounded-xl border border-[#DFCDAF] bg-white px-3 py-1.5 text-sm font-medium text-[#2C221E] focus:border-[#9E3359] focus:outline-none"
                   />
                 </label>
               ))}
@@ -338,7 +344,7 @@ export function InvitationFormSections({
                     program: current.program.filter((_, i) => i !== index),
                   }))
                 }
-                className="col-start-3 row-start-1 sm:col-auto sm:row-auto w-[38px] h-[42px] rounded-xl border border-transparent hover:border-[#c94b77]/30 hover:bg-[#fadce6]/60 text-[#9e3359] flex items-center justify-center transition-colors"
+                className="col-start-3 row-start-1 sm:col-auto sm:row-auto w-[38px] h-[42px] rounded-xl border border-transparent hover:border-[#9E3359]/25 hover:bg-[#F8EAEF] text-[#9E3359] flex items-center justify-center transition-colors"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -355,9 +361,9 @@ export function InvitationFormSections({
               program: [...current.program, { time: "", title: "", description: "" }],
             }))
           }
-          className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-[#fff8ea] hover:bg-[#fbe07b]/40 border border-[#e3bf75] text-xs font-extrabold text-[#2e221d] transition-colors disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-xl bg-[#FAF4E8] hover:bg-[#F3E8D4] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-45"
         >
-          <Plus className="w-3.5 h-3.5 text-[#9e3359]" aria-hidden="true" />
+          <Plus className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
           Add activity
         </button>
       </SectionPanel>
@@ -365,18 +371,18 @@ export function InvitationFormSections({
       <SectionPanel
         id="contact"
         title="RSVP settings"
-        description="Set the RSVP cutoff date and optional WhatsApp host number."
+        description="Set an optional RSVP deadline and host WhatsApp contact number."
         hidden={section !== "contact"}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {field("deadline", "RSVP deadline (optional)", { type: "date", optional: true })}
-          {field("whatsapp", "Host WhatsApp number with country code", {
+          {field("whatsapp", "Host WhatsApp number", {
             type: "tel",
             limit: 16,
             optional: true,
           })}
         </div>
-        <p className="text-xs font-semibold text-[#645147] rounded-xl bg-[#fff8ea] border border-[#e7dcc8] px-3.5 py-2.5">
+        <p className="text-xs font-medium text-[#7D6A5E] rounded-xl bg-[#FAF4E8] border border-[#EFE5D6] px-3.5 py-2.5">
           Leave the WhatsApp number blank to let guests choose their recipient inside WhatsApp.
         </p>
       </SectionPanel>
@@ -400,12 +406,14 @@ export function MediaPanel({
   return (
     <section
       id="media"
-      className="rounded-3xl border border-[#e7dcc8] bg-[#fffdf8] p-5 sm:p-6 shadow-sm space-y-5"
+      className="rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_14px_34px_-24px_rgba(44,34,30,0.16)] space-y-5"
     >
-      <div className="border-b border-[#e7dcc8]/80 pb-3.5">
-        <h3 className="font-storybook text-xl font-bold text-[#2e221d]">Photos and music</h3>
-        <p className="text-xs font-semibold text-[#645147] mt-0.5">
-          Upload custom visuals or a background track, then publish changes to show them to guests.
+      <div className="border-b border-[#EFE5D6] pb-3.5">
+        <h3 className="font-editorial text-xl font-semibold text-[#2C221E] tracking-tight">
+          Photos &amp; Music
+        </h3>
+        <p className="text-xs font-medium text-[#7D6A5E] mt-1">
+          Upload custom visuals or a background track, then publish changes to update the live invitation.
         </p>
       </div>
 
@@ -413,26 +421,26 @@ export function MediaPanel({
         {mediaSlots.map(({ key, title, subtitle, hint }) => {
           const source = invitationMediaUrl(draft.media[key]);
           const isStaged = draft.media[key] !== saved.media[key];
-          const statusLabel = isStaged ? "Ready to publish" : source ? "Published upload" : "Using default";
+          const statusLabel = isStaged ? "Ready to publish" : source ? "Published" : "Default";
 
           return (
             <article
               key={key}
-              className="rounded-2xl border border-[#e7dcc8] bg-[#fffbf2] p-4 flex flex-col justify-between gap-3"
+              className="rounded-2xl border border-[#EFE5D6] bg-[#FFFBF4] p-4 flex flex-col justify-between gap-3.5"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="font-storybook text-base font-bold text-[#2e221d]">{title}</h4>
-                    <p className="text-[11px] font-semibold text-[#645147] mt-0.5">{subtitle}</p>
+                    <h4 className="font-editorial text-base font-semibold text-[#2C221E]">{title}</h4>
+                    <p className="text-[11px] font-medium text-[#7D6A5E] mt-0.5">{subtitle}</p>
                   </div>
                   <span
-                    className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                       isStaged
-                        ? "bg-[#fbe07b]/80 text-[#70451e]"
+                        ? "bg-[#FBE8B8] text-[#70451E]"
                         : source
-                          ? "bg-[#e4efdc] text-[#2a5c3d]"
-                          : "bg-[#d6eefa] text-[#256f9e]"
+                          ? "bg-[#E6F1E0] text-[#2A5C3D]"
+                          : "bg-[#EFE5D6] text-[#6B5A50]"
                     }`}
                   >
                     {statusLabel}
@@ -441,43 +449,37 @@ export function MediaPanel({
 
                 {key === "music" ? (
                   source ? (
-                    <div className="rounded-xl bg-white border border-[#e7dcc8] p-2.5">
+                    <div className="rounded-xl bg-white border border-[#E6D7C3] p-2.5">
                       <audio controls preload="none" src={source} className="w-full h-10" />
                     </div>
                   ) : (
-                    <div className="h-32 rounded-xl bg-gradient-to-br from-[#fadce6]/60 via-[#fffbf2] to-[#d6eefa]/70 border border-[#e7dcc8] flex flex-col items-center justify-center gap-1.5 text-[#9e3359]">
-                      <Music2 className="w-7 h-7" aria-hidden="true" />
-                      <span className="text-[11px] font-extrabold text-[#2e221d]">
-                        Built-in You Are My Sunshine
+                    <div className="h-36 rounded-xl bg-[#1B1210] border border-[#D8BE8B]/35 flex flex-col items-center justify-center gap-2 text-[#D8BE8B]">
+                      <Music2 className="w-6 h-6" aria-hidden="true" />
+                      <span className="text-[11px] font-semibold tracking-wide text-[#F6E8CC]">
+                        Built-in Lullaby Track
                       </span>
                     </div>
                   )
                 ) : (
-                  <div className="h-32 rounded-xl overflow-hidden border border-[#e7dcc8] bg-gradient-to-b from-[#d6eefa] to-[#e4efdc] flex items-center justify-center">
-                    {key === "portrait" ? (
-                      <img
-                        loading="lazy"
-                        src={source || "/images/cutouts/baby-linggit-cutout.png"}
-                        alt={title}
-                        className={source ? "w-full h-full object-cover" : "h-28 w-auto object-contain drop-shadow-sm"}
-                      />
-                    ) : (
-                      <img
-                        loading="lazy"
-                        src={source || "/images/sunshine-storybook.webp"}
-                        alt={title}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
+                  <div className="h-36 rounded-xl overflow-hidden border border-[#E6D7C3] bg-[#1B1210]">
+                    <img
+                      loading="lazy"
+                      src={
+                        source ||
+                        (key === "portrait" ? "/images/yishen-portrait.jpg" : "/images/sunshine-storybook.webp")
+                      }
+                      alt={title}
+                      className={`w-full h-full object-cover ${key === "portrait" ? "object-[center_20%]" : "object-center"}`}
+                    />
                   </div>
                 )}
 
-                <p className="text-[11px] font-semibold text-[#645147] leading-relaxed">{hint}</p>
+                <p className="text-[11px] font-medium text-[#7D6A5E] leading-relaxed">{hint}</p>
               </div>
 
               <div className="space-y-2 pt-1">
-                <label className="relative flex items-center justify-center gap-2 min-h-[40px] rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] px-4 text-xs font-extrabold text-[#2e221d] cursor-pointer transition-colors">
-                  <ImagePlus className="w-4 h-4 text-[#9e3359]" aria-hidden="true" />
+                <label className="relative flex items-center justify-center gap-2 min-h-[40px] rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#DFCDAF] px-4 text-xs font-bold text-[#2C221E] cursor-pointer transition-colors">
+                  <ImagePlus className="w-4 h-4 text-[#9E3359]" aria-hidden="true" />
                   <span>{busy === key ? "Uploading…" : source ? "Replace file" : "Upload file"}</span>
                   <input
                     type="file"
@@ -497,7 +499,7 @@ export function MediaPanel({
                     type="button"
                     disabled={Boolean(busy)}
                     onClick={() => onRestoreDefault(key)}
-                    className="w-full text-center text-xs font-extrabold text-[#9e3359] hover:underline py-1 disabled:opacity-45"
+                    className="w-full text-center text-xs font-bold text-[#9E3359] hover:underline py-1 disabled:opacity-45"
                   >
                     Restore default
                   </button>
