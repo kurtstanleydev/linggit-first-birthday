@@ -145,10 +145,10 @@ export function StorybookApp({
   const playingSound = !muted && musicStarted;
 
   return (
-    <div className="min-h-[100svh] flex flex-col relative overflow-x-hidden bg-[#FFFBF4]">
+    <div className="min-h-[100svh] flex flex-col relative overflow-x-clip bg-[#FFFBF4]">
       {/* Minimal Floating Top Bar (Compact on Mobile, Full Nav Pill on Desktop) */}
-      <header className="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-6 pt-[max(0.65rem,env(safe-area-inset-top))] pointer-events-none">
-        <div className="max-w-xl lg:max-w-5xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 lg:px-5 py-1.5 lg:py-2 rounded-full bg-[#FFFBF4]/98 border border-[#E6D7C3] shadow-sm pointer-events-auto">
+      <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-[max(0.65rem,env(safe-area-inset-top))] pointer-events-none">
+        <div className="max-w-xl lg:max-w-5xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 lg:px-5 py-1.5 lg:py-2 rounded-full bg-[#FFFBF4]/95 border border-[#E6D7C3] shadow-[0_6px_20px_-10px_rgba(43,31,26,0.22)] pointer-events-auto">
           <button
             type="button"
             onClick={replayEnvelope}

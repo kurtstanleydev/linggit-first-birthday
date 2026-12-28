@@ -16,6 +16,25 @@ interface KeepsakePassProps {
   dates: ReturnType<typeof formatInvitation>;
 }
 
+function formatShortEventDateTime(settings: InvitationSettings) {
+  const parsed = new Date(`${settings.date}T${settings.start || "09:00"}:00+08:00`);
+  const safe = Number.isNaN(parsed.getTime())
+    ? new Date(`${eventConfig.event.date}T09:00:00+08:00`)
+    : parsed;
+  const datePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(safe);
+  const timePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(safe);
+  return { datePart, timePart, combined: `${datePart} · ${timePart}` };
+}
+
 async function renderPassToBlob(props: KeepsakePassProps): Promise<Blob | null> {
   const { guestName, attending, adults, childrenCount, settings, dates } = props;
   const W = 1080;
@@ -126,9 +145,10 @@ async function renderPassToBlob(props: KeepsakePassProps): Promise<Blob | null> 
   ctx.fillText(seatSummary, W / 2, 1005);
 
   // Date & Location Details
+  const { timePart } = formatShortEventDateTime(settings);
   ctx.fillStyle = "#2B1F1A";
   ctx.font = "700 32px system-ui, -apple-system, sans-serif";
-  ctx.fillText(`${dates.displayDate} · 9:00 AM`, W / 2, 1120);
+  ctx.fillText(`${dates.displayDate} · ${timePart}`, W / 2, 1120);
 
   ctx.fillStyle = "#6B564B";
   ctx.font = "600 28px system-ui, -apple-system, sans-serif";
@@ -232,6 +252,7 @@ export function KeepsakePass(props: KeepsakePassProps) {
     }
   }
 
+  const shortEventDateTime = formatShortEventDateTime(settings).combined;
   const totalGuests = adults + childrenCount;
 
   return (
@@ -315,8 +336,8 @@ export function KeepsakePass(props: KeepsakePassProps) {
               </span>
             </p>
 
-            <div className="mt-4 pt-3 border-t border-[#EFE4D4] flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B564B]">
-              <span>Jan 10, 2027 · 9 AM</span>
+            <div className="mt-4 pt-3 border-t border-[#EFE4D4] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B564B]">
+              <span>{shortEventDateTime}</span>
               <span>{settings.venueName}</span>
             </div>
           </div>

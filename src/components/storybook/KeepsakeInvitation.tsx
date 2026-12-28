@@ -63,7 +63,10 @@ const CountdownTiles = memo(function CountdownTiles({
   const [remaining, setRemaining] = useState({ days: 0, hours: 0, mins: 0, secs: 0, ready: false });
 
   useEffect(() => {
-    const target = new Date(`${targetDate}T${targetTime}:00+08:00`).getTime();
+    const parsedTarget = new Date(`${targetDate}T${targetTime || "09:00"}:00+08:00`).getTime();
+    const fallbackTarget = new Date(`${eventConfig.event.date}T09:00:00+08:00`).getTime();
+    const target = Number.isNaN(parsedTarget) ? fallbackTarget : parsedTarget;
+
     const update = () => {
       const diff = Math.max(0, target - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -80,7 +83,7 @@ const CountdownTiles = memo(function CountdownTiles({
   return (
     <div
       aria-label="Countdown to celebration"
-      className="mt-5 lg:mt-7 grid grid-cols-4 gap-2 lg:gap-3 max-w-xs lg:max-w-sm mx-auto lg:mx-0"
+      className="mt-5 lg:mt-7 grid grid-cols-4 gap-2 sm:gap-2.5 lg:gap-3 w-full max-w-[320px] sm:max-w-sm mx-auto lg:mx-0"
     >
       {[
         { label: "Days", value: remaining.days },
@@ -97,9 +100,9 @@ const CountdownTiles = memo(function CountdownTiles({
             delay: 0.36 + idx * 0.05,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 lg:py-3.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)] text-center"
+          className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 sm:py-3 lg:py-3.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)] text-center min-w-0"
         >
-          <span className="block font-editorial text-xl sm:text-2xl lg:text-3xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
+          <span className="block font-editorial text-lg min-[360px]:text-xl sm:text-2xl lg:text-3xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
             {remaining.ready ? String(unit.value).padStart(2, "0") : "--"}
           </span>
           <span className="block mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7366]">
@@ -167,7 +170,21 @@ export function KeepsakeInvitation({
     const r = parseInt(hex.slice(0, 2), 16) || 255;
     const g = parseInt(hex.slice(2, 4), 16) || 255;
     const b = parseInt(hex.slice(4, 6), 16) || 255;
-    return (r * 299 + g * 587 + b * 114) / 1000 > 175;
+    return (r * 299 + g * 587 + b * 114) / 1000 > 140;
+  })();
+
+  const eventDateParts = (() => {
+    const parsed = new Date(`${settings.date}T${settings.start || "09:00"}:00+08:00`);
+    const safeDate = Number.isNaN(parsed.getTime())
+      ? new Date(`${eventConfig.event.date}T09:00:00+08:00`)
+      : parsed;
+    const tz = "Asia/Manila";
+    return {
+      weekday: new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long" }).format(safeDate),
+      day: new Intl.DateTimeFormat("en-US", { timeZone: tz, day: "numeric" }).format(safeDate),
+      monthYear: new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", year: "numeric" }).format(safeDate),
+      time: new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(safeDate),
+    };
   })();
 
   const addressQuery = encodeURIComponent(settings.address);
@@ -211,9 +228,9 @@ export function KeepsakeInvitation({
         className="fixed top-0 inset-x-0 z-50 h-[2.5px] bg-gradient-to-r from-[#C94B77] via-[#F48FB1] to-[#FBE07B] pointer-events-none"
       />
 
-      {/* 1. FULL-VIEWPORT EDITORIAL HERO (Mobile Full-Bleed, Desktop 2-Column Editorial Split) */}
-      <section className="relative w-full min-h-[100svh] flex flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:max-w-6xl lg:mx-auto lg:px-10 lg:pt-28 lg:pb-16 overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <div className="relative w-full h-[60svh] min-h-[370px] max-h-[580px] lg:col-span-6 lg:h-[74vh] lg:min-h-[520px] lg:max-h-[680px] lg:rounded-[2.25rem] lg:border-[8px] lg:border-white lg:shadow-[0_28px_60px_-18px_rgba(43,31,26,0.24)] overflow-hidden">
+      {/* 1. FULL-VIEWPORT EDITORIAL HERO (Mobile Full-Bleed, Tablet Framed, Desktop 2-Column Split) */}
+      <section className="relative w-full min-h-[100svh] flex flex-col justify-start md:justify-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:max-w-6xl lg:mx-auto md:px-8 lg:px-10 md:pt-24 lg:pt-28 pb-10 lg:pb-16 overflow-hidden">
+        <div className="relative w-full h-[52svh] min-h-[290px] max-h-[500px] sm:h-[56svh] sm:max-h-[540px] md:w-full md:max-w-md md:mx-auto md:h-[46vh] md:min-h-[380px] md:max-h-[500px] md:rounded-[2rem] md:border-[6px] md:border-white md:shadow-[0_22px_50px_-18px_rgba(43,31,26,0.22)] lg:col-span-6 lg:max-w-none lg:h-[74vh] lg:min-h-[520px] lg:max-h-[680px] lg:rounded-[2.25rem] lg:border-[8px] lg:shadow-[0_28px_60px_-18px_rgba(43,31,26,0.24)] overflow-hidden">
           <motion.img
             src={portrait}
             alt={eventConfig.celebrant.fullName}
@@ -226,17 +243,17 @@ export function KeepsakeInvitation({
           />
           <div
             aria-hidden="true"
-            className="lg:hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#2B1F1A]/30 to-transparent"
+            className="md:hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#2B1F1A]/30 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="lg:hidden absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FFFBF4] via-[#FFFBF4]/78 to-transparent"
+            className="md:hidden absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#FFFBF4] via-[#FFFBF4]/80 to-transparent"
           />
         </div>
 
         {/* Choreographed Staggered Hero Typography & Countdown */}
-        <div className="relative z-10 -mt-20 lg:mt-0 lg:col-span-6 px-5 lg:px-0 max-w-xl lg:max-w-none mx-auto lg:mx-0 text-center lg:text-left flex-1 lg:flex-none flex flex-col justify-between lg:justify-center">
-          <div>
+        <div className="relative z-10 -mt-14 sm:-mt-16 md:mt-7 lg:mt-0 lg:col-span-6 px-4 sm:px-5 md:px-0 max-w-xl lg:max-w-none mx-auto lg:mx-0 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div className="w-full">
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -250,10 +267,10 @@ export function KeepsakeInvitation({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.54, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 lg:mt-4 font-editorial text-[2.35rem] sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.04]"
+              className="mt-3 lg:mt-4 font-editorial text-[2.15rem] min-[375px]:text-[2.4rem] sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.04]"
             >
               Yishen Konstantina
-              <span className="block text-[1.6rem] sm:text-3xl lg:text-4xl font-medium text-[#9E3359] mt-0.5 lg:mt-1">
+              <span className="block text-[1.45rem] min-[375px]:text-[1.6rem] sm:text-3xl lg:text-4xl font-medium text-[#9E3359] mt-0.5 lg:mt-1">
                 De Dios
               </span>
             </motion.h1>
@@ -281,7 +298,7 @@ export function KeepsakeInvitation({
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.65 }}
-            className="mt-6 lg:mt-10 inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366] hover:text-[#9E3359] transition-colors"
+            className="mt-7 sm:mt-9 lg:mt-10 inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366] hover:text-[#9E3359] transition-colors"
           >
             <span>Scroll to explore</span>
             <ChevronDown className="w-4 h-4 text-[#C94B77]" aria-hidden="true" />
@@ -318,31 +335,31 @@ export function KeepsakeInvitation({
             Save the Date
           </p>
 
-          <div className="mt-4 lg:mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-8 max-w-[300px] lg:max-w-md mx-auto">
-            <div className="text-right">
+          <div className="mt-4 lg:mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5 lg:gap-8 w-full max-w-[320px] sm:max-w-sm lg:max-w-md mx-auto">
+            <div className="text-right min-w-0">
               <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366]">
                 Day
               </span>
               <span className="block text-sm lg:text-lg font-extrabold text-[#2B1F1A] mt-0.5">
-                Sunday
+                {eventDateParts.weekday}
               </span>
             </div>
 
-            <div className="px-4 lg:px-8 py-1 border-x border-[#E3D3BC] text-center">
-              <span className="block font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#9E3359] leading-none">
-                10
+            <div className="px-4 sm:px-5 lg:px-8 py-1 border-x border-[#E3D3BC] text-center">
+              <span className="block font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#9E3359] leading-none tabular-nums">
+                {eventDateParts.day}
               </span>
-              <span className="block text-[10px] lg:text-xs font-extrabold uppercase tracking-[0.18em] text-[#6B564B] mt-1">
-                Jan 2027
+              <span className="block text-[10px] lg:text-xs font-extrabold uppercase tracking-[0.18em] text-[#6B564B] mt-1 whitespace-nowrap">
+                {eventDateParts.monthYear}
               </span>
             </div>
 
-            <div className="text-left">
+            <div className="text-left min-w-0">
               <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366]">
                 Time
               </span>
-              <span className="block text-sm lg:text-lg font-extrabold text-[#2B1F1A] mt-0.5">
-                9:00 AM
+              <span className="block text-sm lg:text-lg font-extrabold text-[#2B1F1A] mt-0.5 whitespace-nowrap">
+                {eventDateParts.time}
               </span>
             </div>
           </div>
@@ -430,12 +447,12 @@ export function KeepsakeInvitation({
           <motion.div
             animate={{ backgroundColor: activeSwatch.hex }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative px-6 py-8 sm:py-10 flex flex-col justify-between min-h-[168px] border-b border-[#2B1F1A]/8"
+            className="relative px-5 sm:px-6 py-7 sm:py-10 flex flex-col justify-between min-h-[168px] border-b border-[#2B1F1A]/10"
           >
             <div className="flex items-start justify-between gap-3">
               <span
                 className={`text-[10px] font-extrabold uppercase tracking-[0.2em] ${
-                  isLightSwatch ? "text-[#2B1F1A]/60" : "text-white/80"
+                  isLightSwatch ? "text-[#2B1F1A]/65" : "text-white/85"
                 }`}
               >
                 Swatch 0{selectedSwatch + 1} / 0{settings.swatches.length}
@@ -443,9 +460,9 @@ export function KeepsakeInvitation({
               <button
                 type="button"
                 onClick={copyHex}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold backdrop-blur-sm active:scale-95 transition-transform ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold active:scale-95 transition-transform shrink-0 ${
                   isLightSwatch
-                    ? "bg-[#2B1F1A]/8 text-[#2B1F1A] hover:bg-[#2B1F1A]/14"
+                    ? "bg-[#2B1F1A]/10 text-[#2B1F1A] hover:bg-[#2B1F1A]/15"
                     : "bg-white/20 text-white hover:bg-white/30"
                 }`}
               >
@@ -476,7 +493,8 @@ export function KeepsakeInvitation({
 
           {/* Clean Swatch Selector Strip */}
           <div
-            className="p-3.5 sm:p-4 grid grid-cols-5 gap-1.5 bg-white"
+            className="p-3 sm:p-4 grid gap-1 sm:gap-1.5 bg-white"
+            style={{ gridTemplateColumns: `repeat(${Math.min(settings.swatches.length, 6)}, minmax(0, 1fr))` }}
             role="group"
             aria-label="Ms. Rachel outfit colors"
           >
@@ -493,12 +511,12 @@ export function KeepsakeInvitation({
                     setSelectedSwatch(index);
                     setCopiedHex("");
                   }}
-                  className={`flex flex-col items-center gap-1.5 py-2 px-1 rounded-2xl transition-colors active:scale-95 ${
+                  className={`flex flex-col items-center gap-1.5 py-2 px-1 rounded-2xl transition-colors active:scale-95 min-w-0 ${
                     isSelected ? "bg-[#FAF4E8]" : "hover:bg-[#FAF4E8]/60"
                   }`}
                 >
                   <span
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-white shadow-sm flex items-center justify-center transition-transform ${
+                    className={`w-8 h-8 min-[360px]:w-9 min-[360px]:h-9 sm:w-10 sm:h-10 rounded-full border-2 border-white shadow-sm flex items-center justify-center transition-transform shrink-0 ${
                       isSelected ? "scale-110 ring-2 ring-[#2B1F1A]" : "ring-1 ring-[#2B1F1A]/15"
                     }`}
                     style={{ backgroundColor: swatch.hex }}
@@ -510,7 +528,7 @@ export function KeepsakeInvitation({
                     )}
                   </span>
                   <span
-                    className={`text-[10px] sm:text-[11px] font-extrabold leading-none ${
+                    className={`text-[10px] sm:text-[11px] font-extrabold leading-none truncate max-w-full ${
                       isSelected ? "text-[#2B1F1A]" : "text-[#8A7366]"
                     }`}
                   >
@@ -526,7 +544,7 @@ export function KeepsakeInvitation({
 
       {/* 5. SWEET MOMENTS DUAL-ROW MOVING MEMORY CAROUSEL */}
       <ScrollRevealSection id="moments" className="py-6 lg:py-16 w-full overflow-hidden">
-        <div className="px-5 sm:px-6 mb-4 lg:mb-6 flex items-baseline justify-between max-w-xl lg:max-w-5xl mx-auto">
+        <div className="px-5 sm:px-6 mb-4 lg:mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 max-w-xl lg:max-w-5xl mx-auto">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9E3359]">
               Our Little Sunshine

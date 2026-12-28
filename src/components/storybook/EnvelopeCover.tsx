@@ -63,10 +63,20 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
     }
   }
 
+  const formattedStartTime = (() => {
+    const parsed = new Date(`${settings.date}T${settings.start}:00+08:00`);
+    if (Number.isNaN(parsed.getTime())) return eventConfig.event.time;
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(parsed);
+  })();
+
   return (
     <motion.section
       aria-labelledby="cover-heading"
-      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center gap-7 sm:gap-8 overflow-hidden px-5 pt-[76px] pb-[max(4.5rem,env(safe-area-inset-bottom))] sm:pt-24 sm:pb-20"
+      className="relative min-h-[100svh] w-full flex flex-col items-center justify-between gap-6 sm:gap-8 overflow-hidden px-4 sm:px-5 pt-[76px] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pt-24 sm:pb-10"
     >
       {/* Painted Sunlit Meadow Artwork — Gently Blooms on Open */}
       <motion.picture
@@ -129,16 +139,16 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 text-center max-w-lg mx-auto"
       >
-        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFFBF4]/92 backdrop-blur-sm border border-[#C94B77]/25 shadow-xs text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#9E3359] mb-3">
+        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFFBF4]/95 border border-[#C94B77]/25 shadow-xs text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#9E3359] mb-3">
           {eventConfig.celebrant.occasion}
         </span>
 
         <h1
           id="cover-heading"
-          className="font-editorial text-[2.35rem] sm:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.03] drop-shadow-[0_2px_14px_rgba(255,251,244,0.95)]"
+          className="font-editorial text-[2.15rem] min-[375px]:text-[2.35rem] sm:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.03] drop-shadow-[0_2px_14px_rgba(255,251,244,0.95)]"
         >
           Yishen Konstantina
-          <span className="block text-[1.55rem] sm:text-3xl font-medium text-[#9E3359] mt-0.5">
+          <span className="block text-[1.45rem] min-[375px]:text-[1.55rem] sm:text-3xl font-medium text-[#9E3359] mt-0.5">
             De Dios
           </span>
         </h1>
@@ -147,10 +157,10 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
           Hosted by <span className="text-[#2B1F1A]">{eventConfig.rsvp.hostsLabel}</span>
         </p>
 
-        <p className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/92 backdrop-blur-md border border-[#E6D7C3] text-xs sm:text-sm font-extrabold text-[#544037] shadow-xs">
+        <p className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/95 border border-[#E6D7C3] text-xs sm:text-sm font-extrabold text-[#544037] shadow-xs">
           <time dateTime={settings.date}>{dates.displayDate}</time>
           <span aria-hidden="true" className="text-[#C94B77]">·</span>
-          <span>9:00 AM</span>
+          <span>{formattedStartTime}</span>
           <span aria-hidden="true" className="text-[#C94B77]">·</span>
           <span>{settings.venueName}</span>
         </p>
@@ -360,9 +370,9 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
       <motion.p
         animate={opening ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/92 backdrop-blur-md border border-[#E6D7C3] text-[11px] sm:text-xs font-bold text-[#645147] shadow-xs whitespace-nowrap"
+        className="relative z-10 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/95 border border-[#E6D7C3] text-[11px] sm:text-xs font-bold text-[#645147] shadow-xs text-center max-w-full"
       >
-        <Volume2 className="w-3.5 h-3.5 text-[#C94B77]" aria-hidden="true" />
+        <Volume2 className="w-3.5 h-3.5 text-[#C94B77] shrink-0" aria-hidden="true" />
         <span>Plays “You Are My Sunshine” when opened</span>
       </motion.p>
 

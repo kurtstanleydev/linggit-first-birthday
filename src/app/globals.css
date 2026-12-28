@@ -28,11 +28,12 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-body), system-ui, sans-serif;
   background-color: var(--paper);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
