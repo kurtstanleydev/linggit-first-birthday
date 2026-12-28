@@ -201,13 +201,17 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
 
         {/* Expanding Golden Shockwave Ring when Seal Pops */}
         {opening && !prefersReducedMotion && (
-          <motion.span
+          <span
             aria-hidden="true"
-            initial={{ scale: 0.35, opacity: 0.95 }}
-            animate={{ scale: 2.8, opacity: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-[3px] border-[#F6C85F] shadow-[0_0_24px_rgba(246,200,95,0.9)] z-30"
-          />
+            className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-30"
+          >
+            <motion.span
+              initial={{ scale: 0.35, opacity: 0.95 }}
+              animate={{ scale: 2.8, opacity: 0 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="block w-28 h-28 rounded-full border-[3px] border-[#F6C85F] shadow-[0_0_24px_rgba(246,200,95,0.9)]"
+            />
+          </span>
         )}
 
         <button
