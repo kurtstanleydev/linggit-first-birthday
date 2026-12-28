@@ -27,23 +27,27 @@ interface KeepsakeInvitationProps {
 
 const GALLERY_ROW_1 = [
   { src: "/images/intro/intro-04.webp", alt: "Newborn Yishen smiling" },
+  { src: "/images/intro/intro-05.webp", alt: "Bright-eyed newborn Yishen in white bonnet" },
   { src: "/images/intro/intro-06.webp", alt: "Newborn Yishen in white bonnet" },
-  { src: "/images/intro/intro-02.webp", alt: "Sleepy newborn yawn" },
+  { src: "/images/intro/intro-01.webp", alt: "Yishen at one month" },
   { src: "/images/intro/intro-08.webp", alt: "Yishen at two months" },
-  { src: "/images/milestones/milestone-01.jpg", alt: "Yishen smiling in a floral headband" },
+  { src: "/images/intro/intro-09.webp", alt: "Yishen two-month pink photoshoot" },
   { src: "/images/intro/intro-17.webp", alt: "Yishen with her bear plushies" },
   { src: "/images/intro/intro-18.webp", alt: "Yishen giggling in the car" },
-  { src: "/images/milestones/milestone-04.jpg", alt: "Yishen wearing a sun hat" },
+  { src: "/images/intro/intro-19.webp", alt: "Yishen smiling in her car seat" },
+  { src: "/images/intro/intro-20.webp", alt: "Yishen beaming in her sun hat" },
 ];
 
 const GALLERY_ROW_2 = [
+  { src: "/images/milestones/milestone-04.jpg", alt: "Yishen wearing a sun hat" },
   { src: "/images/milestones/milestone-05.jpg", alt: "Yishen hugging her Ms. Rachel doll" },
   { src: "/images/intro/intro-15.webp", alt: "Yishen with her half-year cake" },
+  { src: "/images/intro/intro-16.webp", alt: "Yishen smiling with her birthday cake" },
   { src: "/images/intro/intro-21.webp", alt: "Yishen playing with Ms. Rachel" },
   { src: "/images/intro/intro-22.webp", alt: "Yishen smiling by a birthday candle" },
+  { src: "/images/intro/intro-24.webp", alt: "Yishen in her pink walker with cake" },
   { src: "/images/milestones/milestone-07.jpg", alt: "Yishen in her pink walker" },
-  { src: "/images/intro/intro-25.webp", alt: "Peaceful nap time" },
-  { src: "/images/intro/intro-26.webp", alt: "Yishen on the move" },
+  { src: "/images/milestones/milestone-10.jpg", alt: "Yishen dressed as a little fairy" },
   { src: "/images/intro/intro-27.webp", alt: "Yishen sitting up ready to turn one" },
 ];
 

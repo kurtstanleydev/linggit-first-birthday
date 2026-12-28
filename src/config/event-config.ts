@@ -98,7 +98,7 @@ export const eventConfig: EventConfig = {
         monthLabel: "3rd Month",
         title: "Big Joyful Smiles",
         caption: "Lighting up every room with her happy grin.",
-        photoSrc: "/images/milestones/milestone-01.jpg",
+        photoSrc: "/images/intro/intro-16.webp",
       },
       {
         id: "month-4",
