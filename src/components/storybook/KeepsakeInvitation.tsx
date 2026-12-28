@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { memo, useEffect, useState, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import {
   ArrowLeft,
   CalendarDays,
@@ -51,7 +51,15 @@ const GALLERY_ROW_2 = [
   { src: "/images/intro/intro-27.webp", alt: "Yishen sitting up ready to turn one" },
 ];
 
-function useCountdown(targetDate: string, targetTime: string) {
+const CountdownTiles = memo(function CountdownTiles({
+  targetDate,
+  targetTime,
+  prefersReducedMotion,
+}: {
+  targetDate: string;
+  targetTime: string;
+  prefersReducedMotion: boolean;
+}) {
   const [remaining, setRemaining] = useState({ days: 0, hours: 0, mins: 0, secs: 0, ready: false });
 
   useEffect(() => {
@@ -69,11 +77,42 @@ function useCountdown(targetDate: string, targetTime: string) {
     return () => window.clearInterval(id);
   }, [targetDate, targetTime]);
 
-  return remaining;
-}
+  return (
+    <div
+      aria-label="Countdown to celebration"
+      className="mt-5 lg:mt-7 grid grid-cols-4 gap-2 lg:gap-3 max-w-xs lg:max-w-sm mx-auto lg:mx-0"
+    >
+      {[
+        { label: "Days", value: remaining.days },
+        { label: "Hours", value: remaining.hours },
+        { label: "Mins", value: remaining.mins },
+        { label: "Secs", value: remaining.secs },
+      ].map((unit, idx) => (
+        <motion.div
+          key={unit.label}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.42,
+            delay: 0.36 + idx * 0.05,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 lg:py-3.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)] text-center"
+        >
+          <span className="block font-editorial text-xl sm:text-2xl lg:text-3xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
+            {remaining.ready ? String(unit.value).padStart(2, "0") : "--"}
+          </span>
+          <span className="block mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7366]">
+            {unit.label}
+          </span>
+        </motion.div>
+      ))}
+    </div>
+  );
+});
 
-// Scroll-linked silky spring section reveal (responds in real time to user's scroll with soft weighted inertia)
-function ScrollScrubSection({
+// Lightweight GPU-composited one-shot reveal (zero per-pixel scroll listeners after reveal)
+function ScrollRevealSection({
   children,
   id,
   className = "",
@@ -82,20 +121,11 @@ function ScrollScrubSection({
   id?: string;
   className?: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.96", "start 0.48"],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 95, damping: 24, mass: 0.55 });
-  const opacity = useTransform(smooth, [0, 1], [0, 1]);
-  const y = useTransform(smooth, [0, 1], [48, 0]);
-  const scale = useTransform(smooth, [0, 1], [0.955, 1]);
 
   if (prefersReducedMotion) {
     return (
-      <section id={id} ref={ref} className={`relative ${className}`}>
+      <section id={id} className={`relative ${className}`}>
         {children}
       </section>
     );
@@ -104,9 +134,11 @@ function ScrollScrubSection({
   return (
     <motion.section
       id={id}
-      ref={ref}
-      style={{ opacity, y, scale }}
-      className={`relative ${className} will-change-transform`}
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative ${className}`}
     >
       {children}
     </motion.section>
@@ -119,24 +151,10 @@ export function KeepsakeInvitation({
   photoSrc,
   onReplayEnvelope,
 }: KeepsakeInvitationProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const countdown = useCountdown(settings.date, settings.start);
-  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
-  // Page-wide top reading progress hairline
+  // Direct compositor-friendly reading progress hairline (no continuous spring loop)
   const { scrollYProgress: pageProgress } = useScroll();
-  const progressBarScale = useSpring(pageProgress, { stiffness: 120, damping: 26, mass: 0.4 });
-
-  // Scroll-linked hero parallax (photo gently glides & zooms while hero text lifts away)
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const smoothHero = useSpring(heroScroll, { stiffness: 110, damping: 28, mass: 0.45 });
-  const heroImageY = useTransform(smoothHero, [0, 1], [0, 72]);
-  const heroImageScale = useTransform(smoothHero, [0, 1], [1, 1.08]);
-  const heroTextY = useTransform(smoothHero, [0, 1], [0, -34]);
-  const heroTextOpacity = useTransform(smoothHero, [0, 0.75], [1, 0.25]);
 
   const [selectedSwatch, setSelectedSwatch] = useState(0);
   const [copiedHex, setCopiedHex] = useState("");
@@ -189,24 +207,22 @@ export function KeepsakeInvitation({
       {/* Delicate Scroll-Synced Rose-Gold Progress Hairline */}
       <motion.div
         aria-hidden="true"
-        style={{ scaleX: progressBarScale, transformOrigin: "0% 50%" }}
+        style={{ scaleX: pageProgress, transformOrigin: "0% 50%" }}
         className="fixed top-0 inset-x-0 z-50 h-[2.5px] bg-gradient-to-r from-[#C94B77] via-[#F48FB1] to-[#FBE07B] pointer-events-none"
       />
 
       {/* 1. FULL-VIEWPORT EDITORIAL HERO (Mobile Full-Bleed, Desktop 2-Column Editorial Split) */}
-      <section
-        ref={heroRef}
-        className="relative w-full min-h-[100svh] flex flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:max-w-6xl lg:mx-auto lg:px-10 lg:pt-28 lg:pb-16 overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom))]"
-      >
+      <section className="relative w-full min-h-[100svh] flex flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:max-w-6xl lg:mx-auto lg:px-10 lg:pt-28 lg:pb-16 overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="relative w-full h-[60svh] min-h-[370px] max-h-[580px] lg:col-span-6 lg:h-[74vh] lg:min-h-[520px] lg:max-h-[680px] lg:rounded-[2.25rem] lg:border-[8px] lg:border-white lg:shadow-[0_28px_60px_-18px_rgba(43,31,26,0.24)] overflow-hidden">
           <motion.img
             src={portrait}
             alt={eventConfig.celebrant.fullName}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.09 }}
+            fetchPriority="high"
+            decoding="async"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            style={prefersReducedMotion ? undefined : { y: heroImageY, scale: heroImageScale }}
-            className="w-full h-full object-cover object-[center_18%] will-change-transform"
+            transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full h-full object-cover object-[center_18%]"
           />
           <div
             aria-hidden="true"
@@ -219,24 +235,21 @@ export function KeepsakeInvitation({
         </div>
 
         {/* Choreographed Staggered Hero Typography & Countdown */}
-        <motion.div
-          style={prefersReducedMotion ? undefined : { y: heroTextY, opacity: heroTextOpacity }}
-          className="relative z-10 -mt-20 lg:mt-0 lg:col-span-6 px-5 lg:px-0 max-w-xl lg:max-w-none mx-auto lg:mx-0 text-center lg:text-left flex-1 lg:flex-none flex flex-col justify-between lg:justify-center"
-        >
+        <div className="relative z-10 -mt-20 lg:mt-0 lg:col-span-6 px-5 lg:px-0 max-w-xl lg:max-w-none mx-auto lg:mx-0 text-center lg:text-left flex-1 lg:flex-none flex flex-col justify-between lg:justify-center">
           <div>
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FADCE6]/95 border border-[#C94B77]/20 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9E3359] shadow-xs"
             >
               {eventConfig.celebrant.occasion}
             </motion.span>
 
             <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.62, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.54, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="mt-3 lg:mt-4 font-editorial text-[2.35rem] sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.04]"
             >
               Yishen Konstantina
@@ -246,45 +259,20 @@ export function KeepsakeInvitation({
             </motion.h1>
 
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.46, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-2.5 lg:mt-4 text-sm sm:text-base lg:text-lg font-semibold text-[#6B564B] max-w-sm lg:max-w-md mx-auto lg:mx-0 leading-relaxed"
             >
               {settings.coverIntro}
             </motion.p>
 
-            {/* Staggered Countdown Tiles */}
-            <div
-              aria-label="Countdown to celebration"
-              className="mt-5 lg:mt-7 grid grid-cols-4 gap-2 lg:gap-3 max-w-xs lg:max-w-sm mx-auto lg:mx-0"
-            >
-              {[
-                { label: "Days", value: countdown.days },
-                { label: "Hours", value: countdown.hours },
-                { label: "Mins", value: countdown.mins },
-                { label: "Secs", value: countdown.secs },
-              ].map((unit, idx) => (
-                <motion.div
-                  key={unit.label}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 0.44 + idx * 0.06,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 lg:py-3.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)] text-center"
-                >
-                  <span className="block font-editorial text-xl sm:text-2xl lg:text-3xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
-                    {countdown.ready ? String(unit.value).padStart(2, "0") : "--"}
-                  </span>
-                  <span className="block mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7366]">
-                    {unit.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+            {/* Isolated Countdown Component (ticks without re-rendering page) */}
+            <CountdownTiles
+              targetDate={settings.date}
+              targetTime={settings.start}
+              prefersReducedMotion={prefersReducedMotion}
+            />
           </div>
 
           {/* Gentle Scroll-to-Explore Cue */}
@@ -292,22 +280,17 @@ export function KeepsakeInvitation({
             href="#letter"
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.78 }}
+            transition={{ duration: 0.5, delay: 0.65 }}
             className="mt-6 lg:mt-10 inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366] hover:text-[#9E3359] transition-colors"
           >
             <span>Scroll to explore</span>
-            <motion.span
-              animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown className="w-4 h-4 text-[#C94B77]" aria-hidden="true" />
-            </motion.span>
+            <ChevronDown className="w-4 h-4 text-[#C94B77]" aria-hidden="true" />
           </motion.a>
-        </motion.div>
+        </div>
       </section>
 
       {/* 2. EDITORIAL INVITATION LETTER & CLEAN DATE/VENUE SPREAD */}
-      <ScrollScrubSection id="letter" className="px-5 sm:px-6 py-10 lg:py-20 max-w-lg lg:max-w-3xl mx-auto text-center">
+      <ScrollRevealSection id="letter" className="px-5 sm:px-6 py-10 lg:py-20 max-w-lg lg:max-w-3xl mx-auto text-center">
         {/* Minimal Hairline Rule */}
         <div className="flex items-center justify-center gap-3 mb-7" aria-hidden="true">
           <span className="h-px w-10 lg:w-16 bg-[#D9C5AB]" />
@@ -425,10 +408,10 @@ export function KeepsakeInvitation({
             </button>
           </div>
         </div>
-      </ScrollScrubSection>
+      </ScrollRevealSection>
 
       {/* 3. EDITORIAL MS. RACHEL PAINT-CHIP DRESS CODE (2-Column Studio on Desktop) */}
-      <ScrollScrubSection id="dress-code" className="px-5 sm:px-6 py-8 lg:py-16 max-w-lg lg:max-w-5xl mx-auto">
+      <ScrollRevealSection id="dress-code" className="px-5 sm:px-6 py-8 lg:py-16 max-w-lg lg:max-w-5xl mx-auto">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
           <div className="text-center lg:text-left mb-5 lg:mb-0 lg:col-span-5">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#9E3359]">
@@ -539,10 +522,10 @@ export function KeepsakeInvitation({
           </div>
         </div>
         </div>
-      </ScrollScrubSection>
+      </ScrollRevealSection>
 
       {/* 5. SWEET MOMENTS DUAL-ROW MOVING MEMORY CAROUSEL */}
-      <ScrollScrubSection id="moments" className="py-6 lg:py-16 w-full overflow-hidden">
+      <ScrollRevealSection id="moments" className="py-6 lg:py-16 w-full overflow-hidden">
         <div className="px-5 sm:px-6 mb-4 lg:mb-6 flex items-baseline justify-between max-w-xl lg:max-w-5xl mx-auto">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9E3359]">
@@ -555,27 +538,29 @@ export function KeepsakeInvitation({
           <span className="text-[11px] font-bold text-[#8A7366]">Hover or hold to pause</span>
         </div>
 
-        <div
-          className="marquee-wrap relative space-y-3 lg:space-y-4"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
-          }}
-        >
+        <div className="marquee-wrap relative space-y-3 lg:space-y-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-14 bg-gradient-to-r from-[#FFFBF4] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 sm:w-14 bg-gradient-to-l from-[#FFFBF4] to-transparent"
+          />
+
           {/* Row 1 — Gliding Left */}
           <div className="marquee-track-left gap-3 lg:gap-4 pr-3 lg:pr-4">
             {[...GALLERY_ROW_1, ...GALLERY_ROW_1].map((item, idx) => (
               <figure
                 key={`r1-${idx}`}
-                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
+                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_8px_18px_-10px_rgba(43,31,26,0.2)]"
               >
                 <img
                   src={item.src}
                   alt={idx < GALLERY_ROW_1.length ? item.alt : ""}
                   aria-hidden={idx >= GALLERY_ROW_1.length || undefined}
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[center_20%]"
                 />
               </figure>
@@ -587,25 +572,26 @@ export function KeepsakeInvitation({
             {[...GALLERY_ROW_2, ...GALLERY_ROW_2].map((item, idx) => (
               <figure
                 key={`r2-${idx}`}
-                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
+                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_8px_18px_-10px_rgba(43,31,26,0.2)]"
               >
                 <img
                   src={item.src}
                   alt={idx < GALLERY_ROW_2.length ? item.alt : ""}
                   aria-hidden={idx >= GALLERY_ROW_2.length || undefined}
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[center_20%]"
                 />
               </figure>
             ))}
           </div>
         </div>
-      </ScrollScrubSection>
+      </ScrollRevealSection>
 
       {/* 6. RSVP SECTION */}
-      <ScrollScrubSection id="rsvp" className="px-4 sm:px-6 pt-6 pb-12 lg:py-16 max-w-xl lg:max-w-2xl mx-auto">
+      <ScrollRevealSection id="rsvp" className="px-4 sm:px-6 pt-6 pb-12 lg:py-16 max-w-xl lg:max-w-2xl mx-auto">
         <RsvpScene settings={settings} dates={dates} />
-      </ScrollScrubSection>
+      </ScrollRevealSection>
 
       {/* 7. WARM KEEPSAKE FOOTER */}
       <footer className="border-t border-[#EADCC8] bg-[#FAF4E8]/60 px-5 py-7 pb-[max(2rem,env(safe-area-inset-bottom))] text-center">

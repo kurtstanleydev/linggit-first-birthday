@@ -90,17 +90,21 @@ a {
   }
 }
 
+.marquee-wrap {
+  contain: layout paint;
+}
+
 .marquee-track-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 36s linear infinite;
+  animation: marquee-left 44s linear infinite;
   will-change: transform;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 42s linear infinite;
+  animation: marquee-right 50s linear infinite;
   will-change: transform;
 }
 

@@ -74,9 +74,9 @@ export function StorybookApp({
         .then(({ default: confetti }) => {
           // Beat 1: Tight golden & rose seal-pop burst from the envelope center
           confetti({
-            particleCount: 42,
-            spread: 64,
-            startVelocity: 28,
+            particleCount: 28,
+            spread: 62,
+            startVelocity: 26,
             origin: { y: 0.56 },
             colors: ["#FBE07B", "#F48FB1", "#FFFBF4", "#D8B884"],
             disableForReducedMotion: true,
@@ -84,19 +84,19 @@ export function StorybookApp({
           // Beat 2: Twin celebratory side cannons as the keepsake letter rises to full view
           window.setTimeout(() => {
             confetti({
-              particleCount: 38,
+              particleCount: 24,
               angle: 62,
-              spread: 58,
-              startVelocity: 42,
+              spread: 56,
+              startVelocity: 40,
               origin: { x: 0.08, y: 0.68 },
               colors: ["#C94B77", "#F48FB1", "#FBE07B", "#6BAED6", "#FFFBF4"],
               disableForReducedMotion: true,
             });
             confetti({
-              particleCount: 38,
+              particleCount: 24,
               angle: 118,
-              spread: 58,
-              startVelocity: 42,
+              spread: 56,
+              startVelocity: 40,
               origin: { x: 0.92, y: 0.68 },
               colors: ["#C94B77", "#F48FB1", "#FBE07B", "#6BAED6", "#FFFBF4"],
               disableForReducedMotion: true,
@@ -148,7 +148,7 @@ export function StorybookApp({
     <div className="min-h-[100svh] flex flex-col relative overflow-x-hidden bg-[#FFFBF4]">
       {/* Minimal Floating Top Bar (Compact on Mobile, Full Nav Pill on Desktop) */}
       <header className="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-6 pt-[max(0.65rem,env(safe-area-inset-top))] pointer-events-none">
-        <div className="max-w-xl lg:max-w-5xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 lg:px-5 py-1.5 lg:py-2 rounded-full bg-[#FFFBF4]/95 backdrop-blur-md border border-[#E6D7C3] shadow-sm pointer-events-auto">
+        <div className="max-w-xl lg:max-w-5xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 lg:px-5 py-1.5 lg:py-2 rounded-full bg-[#FFFBF4]/98 border border-[#E6D7C3] shadow-sm pointer-events-auto">
           <button
             type="button"
             onClick={replayEnvelope}
