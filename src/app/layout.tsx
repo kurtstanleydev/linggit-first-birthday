@@ -26,12 +26,23 @@ const body = Nunito({
 
 const title = `${eventConfig.celebrant.fullName} — ${eventConfig.celebrant.occasion}`;
 const description =
-  "Open Yishen Konstantina De Dios’s 1st Birthday & Christening invitation for party details, Ms. Rachel outfit palette, directions, and RSVP.";
+  "You are invited to the 1st Birthday & Christening of Yishen Konstantina De Dios — Sunday, January 10, 2027 at 9:00 AM in Parañaque City. Open for details, attire palette, and RSVP.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://linggit-first-birthday.vercel.app"),
   title,
   description,
-  openGraph: { title, description, type: "website" },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    siteName: "Yishen Konstantina De Dios",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
