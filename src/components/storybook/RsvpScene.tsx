@@ -273,7 +273,7 @@ export function RsvpScene({ settings, dates }: RsvpSceneProps) {
   }
 
   return (
-    <div className="rounded-[1.75rem] bg-white border border-[#E6D7C3] shadow-[0_12px_32px_-16px_rgba(43,31,26,0.16)] p-5 sm:p-7">
+    <div className="rounded-[1.75rem] bg-white border border-[#E6D7C3] shadow-[0_12px_32px_-16px_rgba(43,31,26,0.16)] p-5 sm:p-7 lg:p-10">
       {/* Editorial Stationery Header */}
       <div className="text-center pb-5 border-b border-[#F1E6D6]">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#9E3359]">

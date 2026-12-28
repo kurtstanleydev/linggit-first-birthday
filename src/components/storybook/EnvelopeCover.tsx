@@ -66,26 +66,24 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
   return (
     <motion.section
       aria-labelledby="cover-heading"
-      animate={
-        opening
-          ? { opacity: 0, scale: 1.04 }
-          : { opacity: 1, scale: 1 }
-      }
-      transition={{ duration: 0.62, delay: opening ? 0.42 : 0, ease: [0.22, 1, 0.36, 1] }}
       className="relative min-h-[100svh] w-full flex flex-col items-center justify-center gap-7 sm:gap-8 overflow-hidden px-5 pt-[76px] pb-[max(4.5rem,env(safe-area-inset-bottom))] sm:pt-24 sm:pb-20"
     >
-      {/* Visible Painted Sunlit Meadow Artwork (z-0, no longer hidden behind parent bg!) */}
-      <picture className="absolute inset-0 z-0 block pointer-events-none" aria-hidden="true">
+      {/* Painted Sunlit Meadow Artwork — Gently Blooms on Open */}
+      <motion.picture
+        animate={opening ? { scale: 1.09 } : { scale: 1.02 }}
+        transition={{ duration: 2.1, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute inset-0 z-0 block pointer-events-none"
+        aria-hidden="true"
+      >
         {!coverSrc && (
           <source media="(max-width: 640px) and (orientation: portrait)" srcSet="/images/sunshine-phone.webp" />
         )}
         <img
           src={coverSrc || "/images/sunshine-storybook.webp"}
           alt=""
-          className="h-full w-full object-cover object-center scale-[1.02]"
+          className="h-full w-full object-cover object-center"
           fetchPriority="high"
         />
-        {/* Warm sunlit cream veil so typography stays razor-crisp while artwork glows through */}
         <div
           className="absolute inset-0"
           style={{
@@ -93,11 +91,13 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
               "linear-gradient(180deg, rgba(255,251,244,0.82) 0%, rgba(255,251,244,0.34) 44%, rgba(255,251,244,0.72) 100%)",
           }}
         />
-      </picture>
+      </motion.picture>
 
       {/* Delicate Inner Stationery Gold Hairline Frame */}
-      <div
+      <motion.div
         aria-hidden="true"
+        animate={opening ? { opacity: 0, scale: 1.04 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute inset-3 sm:inset-5 z-[1] rounded-[1.75rem] border border-[#D9B67C]/45"
       />
 
@@ -122,11 +122,11 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         </div>
       )}
 
-      {/* Top Editorial Greeting Headline */}
+      {/* Top Editorial Greeting Headline — Gracefully Fades Up as Letter Takes Stage */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={opening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        animate={opening ? { opacity: 0, y: -22 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 text-center max-w-lg mx-auto"
       >
         <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FFFBF4]/92 backdrop-blur-sm border border-[#C94B77]/25 shadow-xs text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#9E3359] mb-3">
@@ -156,19 +156,19 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         </p>
       </motion.div>
 
-      {/* Centerpiece Tactile 3D Envelope With Warm Sunlight Halo */}
+      {/* Centerpiece Tactile 3D Envelope With Epic 4-Beat Unseal Sequence */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 22, scale: 0.95 }}
         animate={
           opening
-            ? { opacity: 1, scale: 1.08, y: -16 }
+            ? { opacity: 1, scale: 1.06, y: 12 }
             : prefersReducedMotion
               ? { opacity: 1, y: 0, scale: 1 }
               : { opacity: 1, y: [0, -6, 0], scale: 1 }
         }
         transition={
           opening
-            ? { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+            ? { duration: 1.1, ease: [0.22, 1, 0.36, 1] }
             : {
                 opacity: { duration: 0.5, delay: 0.08 },
                 scale: { duration: 0.5, delay: 0.08 },
@@ -177,14 +177,28 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         }
         className="relative z-20 w-full max-w-[322px] sm:max-w-[395px] py-2 flex flex-col items-center"
       >
-        {/* Warm Radial Glow Behind Envelope */}
-        <div
+        {/* Warm Radial Glow Behind Envelope (intensifies dramatically as seal opens!) */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-8 rounded-full opacity-75 blur-2xl"
+          animate={opening ? { scale: 1.55, opacity: 1 } : { scale: 1, opacity: 0.75 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute -inset-10 rounded-full blur-2xl"
           style={{
-            background: "radial-gradient(circle, rgba(251,224,123,0.55) 0%, rgba(244,143,177,0.22) 48%, transparent 72%)",
+            background:
+              "radial-gradient(circle, rgba(251,224,123,0.68) 0%, rgba(244,143,177,0.28) 48%, transparent 72%)",
           }}
         />
+
+        {/* Expanding Golden Shockwave Ring when Seal Pops */}
+        {opening && !prefersReducedMotion && (
+          <motion.span
+            aria-hidden="true"
+            initial={{ scale: 0.35, opacity: 0.95 }}
+            animate={{ scale: 2.8, opacity: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-[3px] border-[#F6C85F] shadow-[0_0_24px_rgba(246,200,95,0.9)] z-30"
+          />
+        )}
 
         <button
           id="open-invitation"
@@ -205,14 +219,23 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
             filter: "drop-shadow(0 22px 28px rgba(105, 63, 39, 0.26))",
           }}
         >
-          <span className="envelope-gingham absolute inset-0 rounded-xl border border-[#C9841A]/25 overflow-hidden" />
+          {/* Envelope Back Cavity */}
+          <motion.span
+            animate={opening ? { y: 42, opacity: 0.25 } : { y: 0, opacity: 1 }}
+            transition={{ duration: 0.95, delay: opening ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
+            className="envelope-gingham absolute inset-0 rounded-xl border border-[#C9841A]/25 overflow-hidden"
+          />
 
-          {/* Keepsake Letter Peeking Out With Yishen's Miniature Portrait */}
+          {/* Keepsake Letter Card — Rises Majestically, Gleams, Holds, Then Blooms Forward */}
           <motion.span
             aria-hidden="true"
             animate={
               opening
-                ? { y: "-64%", scale: 1.04, opacity: 1 }
+                ? {
+                    y: ["4%", "-74%", "-80%"],
+                    scale: [1, 1.12, 1.18],
+                    opacity: [0.98, 1, 1],
+                  }
                 : isDragging
                   ? { y: -pullPx, scale: 1, opacity: 1 }
                   : { y: "4%", scale: 1, opacity: 0.96 }
@@ -221,43 +244,71 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
               isDragging
                 ? { type: "tween", duration: 0 }
                 : opening
-                  ? { delay: 0.1, type: "spring", stiffness: 190, damping: 20 }
+                  ? {
+                      duration: 1.55,
+                      delay: 0.28,
+                      times: [0, 0.62, 1],
+                      ease: [0.22, 1, 0.36, 1],
+                    }
                   : { type: "spring", stiffness: 260, damping: 22 }
             }
-            className="absolute inset-x-[6%] top-[7%] bottom-[12%] z-[2] rounded-lg bg-[#FFFBF4] border border-[#E3BF75] shadow-md flex flex-col items-center justify-start pt-3 sm:pt-4 px-3 text-center"
+            className="absolute inset-x-[5%] top-[6%] bottom-[10%] z-[2] rounded-xl bg-[#FFFBF4] border-2 border-[#E3BF75] shadow-[0_20px_42px_-12px_rgba(84,48,32,0.34)] flex flex-col items-center justify-center px-4 text-center overflow-hidden"
           >
+            {/* Inner Gold Hairline inside the Keepsake Card */}
+            <span className="pointer-events-none absolute inset-1.5 rounded-lg border border-[#E3BF75]/55" />
+
+            {/* Sweeping Golden Foil Sheen Across the Risen Card */}
+            {opening && !prefersReducedMotion && (
+              <motion.span
+                initial={{ x: "-130%" }}
+                animate={{ x: "140%" }}
+                transition={{ duration: 0.95, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-y-0 w-1/2 skew-x-[-20deg]"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 0%, rgba(251,224,123,0.48) 50%, transparent 100%)",
+                }}
+              />
+            )}
+
             <img
               src="/images/yishen-portrait.jpg"
               alt=""
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover object-[center_20%] border-2 border-[#F48FB1] shadow-xs mb-1"
+              className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-[center_20%] border-2 border-[#F48FB1] shadow-sm mb-1.5"
             />
-            <span className="font-editorial text-base sm:text-xl font-semibold text-[#9E3359] leading-tight">
+            <span className="relative z-10 font-editorial text-xl sm:text-2xl font-semibold text-[#9E3359] leading-tight">
               You’re invited!
             </span>
-            <span className="text-[10px] sm:text-xs font-bold text-[#645147] mt-0.5">
+            <span className="relative z-10 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-[#645147] mt-1">
               1st Birthday &amp; Christening
             </span>
           </motion.span>
 
-          <span
+          {/* Envelope Front Pocket — Lowers Gently as Card Rises */}
+          <motion.span
+            animate={opening ? { y: 42, opacity: 0.2 } : { y: 0, opacity: 1 }}
+            transition={{ duration: 0.95, delay: opening ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="envelope-pocket-front absolute inset-0 z-[3] rounded-xl"
             style={{ background: "linear-gradient(155deg, #f3b8c9 0%, #f7cdd8 100%)" }}
           />
-          <span
+          <motion.span
+            animate={opening ? { y: 42, opacity: 0.2 } : { y: 0, opacity: 1 }}
+            transition={{ duration: 0.95, delay: opening ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="envelope-pocket-bottom absolute inset-0 z-[3] rounded-xl"
             style={{ background: "linear-gradient(180deg, #fae0e8 0%, #efbdcb 100%)" }}
           />
 
+          {/* 3D Top Flap — Swings Open Smoothly */}
           <motion.span
             aria-hidden="true"
             animate={
               opening
-                ? { rotateX: 175, zIndex: 1 }
+                ? { rotateX: 178, zIndex: 1, opacity: 0.3 }
                 : isDragging
-                  ? { rotateX: Math.min(130, pullPx * 1.6), zIndex: pullPx > 32 ? 1 : 4 }
-                  : { rotateX: 0, zIndex: 4 }
+                  ? { rotateX: Math.min(130, pullPx * 1.6), zIndex: pullPx > 32 ? 1 : 4, opacity: 1 }
+                  : { rotateX: 0, zIndex: 4, opacity: 1 }
             }
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="envelope-flap-3d absolute inset-x-0 top-0 h-[58%] rounded-t-xl shadow-sm"
             style={{
               background: "linear-gradient(180deg, #fce8ee 0%, #f4c1d0 100%)",
@@ -265,20 +316,25 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
             }}
           />
 
+          {/* Golden Sun Wax Seal */}
           <span
             aria-hidden="true"
             className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-[5]"
           >
             <motion.span
               animate={
-                opening || isDragging
-                  ? { opacity: 0, scale: 0.72 }
-                  : { opacity: 1, scale: [1, 1.05, 1] }
+                opening
+                  ? { opacity: 0, scale: 1.45 }
+                  : isDragging
+                    ? { opacity: 0, scale: 0.72 }
+                    : { opacity: 1, scale: [1, 1.05, 1] }
               }
               transition={
-                opening || isDragging
-                  ? { duration: 0.18 }
-                  : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+                opening
+                  ? { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+                  : isDragging
+                    ? { duration: 0.18 }
+                    : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
               }
               className="w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] rounded-full bg-gradient-to-br from-[#fde694] via-[#f0bc4d] to-[#d69324] border-[3px] border-[#fff7dc]/95 shadow-lg flex flex-col items-center justify-center text-[#5c390c] group-hover:scale-105 transition-transform"
             >
@@ -291,8 +347,8 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         </button>
 
         <motion.div
-          animate={opening ? { opacity: 0, y: 6 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
+          animate={opening ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.28 }}
           className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C94B77] text-[#FFFBF4] text-xs sm:text-sm font-bold shadow-[0_10px_22px_-6px_rgba(158,51,89,0.5)] pointer-events-none"
         >
           <ArrowUp className="w-4 h-4 animate-bounce" aria-hidden="true" />
@@ -300,11 +356,26 @@ export function EnvelopeCover({ settings, dates, coverSrc, opening, onOpen }: En
         </motion.div>
       </motion.div>
 
-      {/* Subtle Audio Readiness Note Anchored Cleanly at Bottom */}
-      <p className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/92 backdrop-blur-md border border-[#E6D7C3] text-[11px] sm:text-xs font-bold text-[#645147] shadow-xs whitespace-nowrap">
+      {/* Subtle Audio Readiness Note */}
+      <motion.p
+        animate={opening ? { opacity: 0, y: 10 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/92 backdrop-blur-md border border-[#E6D7C3] text-[11px] sm:text-xs font-bold text-[#645147] shadow-xs whitespace-nowrap"
+      >
         <Volume2 className="w-3.5 h-3.5 text-[#C94B77]" aria-hidden="true" />
         <span>Plays “You Are My Sunshine” when opened</span>
-      </p>
+      </motion.p>
+
+      {/* Final Sunlit Cream Bloom Veil That Seamlessly Dissolves Into the Fairy Hero */}
+      {opening && (
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.65, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed inset-0 z-50 bg-[#FFFBF4]"
+        />
+      )}
     </motion.section>
   );
 }

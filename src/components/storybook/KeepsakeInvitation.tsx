@@ -189,12 +189,12 @@ export function KeepsakeInvitation({
         className="fixed top-0 inset-x-0 z-50 h-[2.5px] bg-gradient-to-r from-[#C94B77] via-[#F48FB1] to-[#FBE07B] pointer-events-none"
       />
 
-      {/* 1. FULL-VIEWPORT EDITORIAL HERO (Nothing below peeks prematurely!) */}
+      {/* 1. FULL-VIEWPORT EDITORIAL HERO (Mobile Full-Bleed, Desktop 2-Column Editorial Split) */}
       <section
         ref={heroRef}
-        className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        className="relative w-full min-h-[100svh] flex flex-col justify-between lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:max-w-6xl lg:mx-auto lg:px-10 lg:pt-28 lg:pb-16 overflow-hidden pb-[max(1.25rem,env(safe-area-inset-bottom))]"
       >
-        <div className="relative w-full h-[60svh] min-h-[370px] max-h-[580px] overflow-hidden">
+        <div className="relative w-full h-[60svh] min-h-[370px] max-h-[580px] lg:col-span-6 lg:h-[74vh] lg:min-h-[520px] lg:max-h-[680px] lg:rounded-[2.25rem] lg:border-[8px] lg:border-white lg:shadow-[0_28px_60px_-18px_rgba(43,31,26,0.24)] overflow-hidden">
           <motion.img
             src={portrait}
             alt={eventConfig.celebrant.fullName}
@@ -206,18 +206,18 @@ export function KeepsakeInvitation({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#2B1F1A]/30 to-transparent"
+            className="lg:hidden absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#2B1F1A]/30 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FFFBF4] via-[#FFFBF4]/78 to-transparent"
+            className="lg:hidden absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#FFFBF4] via-[#FFFBF4]/78 to-transparent"
           />
         </div>
 
         {/* Choreographed Staggered Hero Typography & Countdown */}
         <motion.div
           style={prefersReducedMotion ? undefined : { y: heroTextY, opacity: heroTextOpacity }}
-          className="relative z-10 -mt-20 px-5 max-w-xl mx-auto text-center flex-1 flex flex-col justify-between"
+          className="relative z-10 -mt-20 lg:mt-0 lg:col-span-6 px-5 lg:px-0 max-w-xl lg:max-w-none mx-auto lg:mx-0 text-center lg:text-left flex-1 lg:flex-none flex flex-col justify-between lg:justify-center"
         >
           <div>
             <motion.span
@@ -233,10 +233,10 @@ export function KeepsakeInvitation({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.62, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 font-editorial text-[2.35rem] sm:text-5xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.04]"
+              className="mt-3 lg:mt-4 font-editorial text-[2.35rem] sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#2B1F1A] leading-[1.04]"
             >
               Yishen Konstantina
-              <span className="block text-[1.6rem] sm:text-3xl font-medium text-[#9E3359] mt-0.5">
+              <span className="block text-[1.6rem] sm:text-3xl lg:text-4xl font-medium text-[#9E3359] mt-0.5 lg:mt-1">
                 De Dios
               </span>
             </motion.h1>
@@ -245,7 +245,7 @@ export function KeepsakeInvitation({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2.5 text-sm sm:text-base font-semibold text-[#6B564B] max-w-sm mx-auto leading-relaxed"
+              className="mt-2.5 lg:mt-4 text-sm sm:text-base lg:text-lg font-semibold text-[#6B564B] max-w-sm lg:max-w-md mx-auto lg:mx-0 leading-relaxed"
             >
               {settings.coverIntro}
             </motion.p>
@@ -253,7 +253,7 @@ export function KeepsakeInvitation({
             {/* Staggered Countdown Tiles */}
             <div
               aria-label="Countdown to celebration"
-              className="mt-5 grid grid-cols-4 gap-2 max-w-xs mx-auto"
+              className="mt-5 lg:mt-7 grid grid-cols-4 gap-2 lg:gap-3 max-w-xs lg:max-w-sm mx-auto lg:mx-0"
             >
               {[
                 { label: "Days", value: countdown.days },
@@ -270,9 +270,9 @@ export function KeepsakeInvitation({
                     delay: 0.44 + idx * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)]"
+                  className="rounded-2xl bg-white border border-[#E6D7C3] py-2.5 lg:py-3.5 px-1 shadow-[0_4px_14px_-8px_rgba(43,31,26,0.16)] text-center"
                 >
-                  <span className="block font-editorial text-xl sm:text-2xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
+                  <span className="block font-editorial text-xl sm:text-2xl lg:text-3xl font-semibold text-[#2B1F1A] tabular-nums leading-none">
                     {countdown.ready ? String(unit.value).padStart(2, "0") : "--"}
                   </span>
                   <span className="block mt-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7366]">
@@ -289,7 +289,7 @@ export function KeepsakeInvitation({
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.78 }}
-            className="mt-6 inline-flex flex-col items-center gap-0.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366] hover:text-[#9E3359] transition-colors"
+            className="mt-6 lg:mt-10 inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366] hover:text-[#9E3359] transition-colors"
           >
             <span>Scroll to explore</span>
             <motion.span
@@ -303,49 +303,49 @@ export function KeepsakeInvitation({
       </section>
 
       {/* 2. EDITORIAL INVITATION LETTER & CLEAN DATE/VENUE SPREAD */}
-      <ScrollScrubSection id="letter" className="px-5 sm:px-6 py-10 max-w-lg mx-auto text-center">
+      <ScrollScrubSection id="letter" className="px-5 sm:px-6 py-10 lg:py-20 max-w-lg lg:max-w-3xl mx-auto text-center">
         {/* Minimal Hairline Rule */}
         <div className="flex items-center justify-center gap-3 mb-7" aria-hidden="true">
-          <span className="h-px w-10 bg-[#D9C5AB]" />
+          <span className="h-px w-10 lg:w-16 bg-[#D9C5AB]" />
           <span className="w-1.5 h-1.5 rounded-full bg-[#C94B77]" />
-          <span className="h-px w-10 bg-[#D9C5AB]" />
+          <span className="h-px w-10 lg:w-16 bg-[#D9C5AB]" />
         </div>
 
         <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#9E3359]">
           With Grateful Hearts
         </p>
 
-        <h2 className="mt-3 font-editorial text-[1.65rem] sm:text-3xl font-semibold text-[#2B1F1A] leading-tight">
-          <span className="block">Ria Andrea Bautista</span>
-          <span className="block text-base sm:text-lg font-medium text-[#9E3359] my-0.5">&amp;</span>
-          <span className="block">Antonio De Dios</span>
+        <h2 className="mt-3 font-editorial text-[1.65rem] sm:text-3xl lg:text-4xl font-semibold text-[#2B1F1A] leading-tight">
+          <span className="block lg:inline">Ria Andrea Bautista</span>
+          <span className="block lg:inline text-base sm:text-lg lg:text-3xl font-medium text-[#9E3359] my-0.5 lg:my-0 lg:mx-3">&amp;</span>
+          <span className="block lg:inline">Antonio De Dios</span>
         </h2>
 
-        <p className="mt-3.5 text-sm sm:text-base font-semibold text-[#6B564B] max-w-[32ch] mx-auto leading-relaxed">
+        <p className="mt-3.5 text-sm sm:text-base lg:text-lg font-semibold text-[#6B564B] max-w-[32ch] lg:max-w-[46ch] mx-auto leading-relaxed">
           joyfully invite you to witness the christening and celebrate the first birthday of their daughter.
         </p>
 
         {/* Symmetric Date & Time Block + Dedicated Venue Block */}
-        <div id="venue" className="mt-9 pt-8 pb-8 border-y border-[#E3D3BC]">
+        <div id="venue" className="mt-9 lg:mt-12 pt-8 pb-8 lg:py-12 border-y border-[#E3D3BC]">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8A7366]">
             Save the Date
           </p>
 
-          <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4 max-w-[300px] mx-auto">
+          <div className="mt-4 lg:mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-8 max-w-[300px] lg:max-w-md mx-auto">
             <div className="text-right">
               <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366]">
                 Day
               </span>
-              <span className="block text-sm font-extrabold text-[#2B1F1A] mt-0.5">
+              <span className="block text-sm lg:text-lg font-extrabold text-[#2B1F1A] mt-0.5">
                 Sunday
               </span>
             </div>
 
-            <div className="px-4 py-1 border-x border-[#E3D3BC] text-center">
-              <span className="block font-editorial text-4xl sm:text-5xl font-semibold text-[#9E3359] leading-none">
+            <div className="px-4 lg:px-8 py-1 border-x border-[#E3D3BC] text-center">
+              <span className="block font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#9E3359] leading-none">
                 10
               </span>
-              <span className="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#6B564B] mt-1">
+              <span className="block text-[10px] lg:text-xs font-extrabold uppercase tracking-[0.18em] text-[#6B564B] mt-1">
                 Jan 2027
               </span>
             </div>
@@ -354,27 +354,27 @@ export function KeepsakeInvitation({
               <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8A7366]">
                 Time
               </span>
-              <span className="block text-sm font-extrabold text-[#2B1F1A] mt-0.5">
+              <span className="block text-sm lg:text-lg font-extrabold text-[#2B1F1A] mt-0.5">
                 9:00 AM
               </span>
             </div>
           </div>
 
           {/* Dedicated Location Block — Zero Repetition */}
-          <div className="mt-6 pt-5 border-t border-[#EFE4D4] max-w-xs mx-auto space-y-1">
-            <p className="inline-flex items-center justify-center gap-1.5 font-editorial text-lg font-semibold text-[#2B1F1A]">
-              <MapPin className="w-4 h-4 text-[#9E3359] shrink-0" aria-hidden="true" />
+          <div className="mt-6 lg:mt-8 pt-5 lg:pt-6 border-t border-[#EFE4D4] max-w-xs lg:max-w-md mx-auto space-y-1">
+            <p className="inline-flex items-center justify-center gap-1.5 font-editorial text-lg lg:text-2xl font-semibold text-[#2B1F1A]">
+              <MapPin className="w-4 h-4 lg:w-5 lg:h-5 text-[#9E3359] shrink-0" aria-hidden="true" />
               <span>{settings.address}</span>
             </p>
             {settings.hall && (
-              <p className="text-xs font-bold text-[#6B564B]">
+              <p className="text-xs lg:text-sm font-bold text-[#6B564B]">
                 {settings.hall}
               </p>
             )}
           </div>
 
-          {/* Balanced 2x2 Action Grid — Zero Lonely Orphan Pill */}
-          <div className="mt-6 grid grid-cols-2 gap-2 max-w-xs mx-auto">
+          {/* Balanced 2x2 Action Grid on Mobile, Sleek 4-Column Row on Desktop */}
+          <div className="mt-6 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-2 lg:gap-3 max-w-xs lg:max-w-2xl mx-auto">
             {mapsUrl && (
               <a
                 href={mapsUrl}
@@ -423,22 +423,23 @@ export function KeepsakeInvitation({
         </div>
       </ScrollScrubSection>
 
-      {/* 3. EDITORIAL MS. RACHEL PAINT-CHIP DRESS CODE */}
-      <ScrollScrubSection id="dress-code" className="px-5 sm:px-6 py-8 max-w-lg mx-auto">
-        <div className="text-center mb-5">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#9E3359]">
-            Attire Guide
-          </p>
-          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2B1F1A] mt-1">
-            Ms. Rachel Palette
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#6B564B] max-w-sm mx-auto leading-relaxed">
-            Come in soft, cheerful shades inspired by Ms. Rachel—light, comfy, and photo-ready for church and the party.
-          </p>
-        </div>
+      {/* 3. EDITORIAL MS. RACHEL PAINT-CHIP DRESS CODE (2-Column Studio on Desktop) */}
+      <ScrollScrubSection id="dress-code" className="px-5 sm:px-6 py-8 lg:py-16 max-w-lg lg:max-w-5xl mx-auto">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+          <div className="text-center lg:text-left mb-5 lg:mb-0 lg:col-span-5">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#9E3359]">
+              Attire Guide
+            </p>
+            <h2 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#2B1F1A] mt-1">
+              Ms. Rachel Palette
+            </h2>
+            <p className="mt-1.5 lg:mt-3 text-xs sm:text-sm lg:text-base font-semibold text-[#6B564B] max-w-sm mx-auto lg:mx-0 leading-relaxed">
+              Come in soft, cheerful shades inspired by Ms. Rachel—light, comfy, and photo-ready for church and the party.
+            </p>
+          </div>
 
-        {/* Interactive Pantone-Style Fabric Swatch Card */}
-        <div className="rounded-[1.75rem] overflow-hidden bg-white border border-[#E6D7C3] shadow-[0_14px_34px_-16px_rgba(43,31,26,0.18)]">
+          {/* Interactive Pantone-Style Fabric Swatch Card */}
+          <div className="lg:col-span-7 rounded-[1.75rem] overflow-hidden bg-white border border-[#E6D7C3] shadow-[0_14px_34px_-16px_rgba(43,31,26,0.18)]">
           <motion.div
             animate={{ backgroundColor: activeSwatch.hex }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -533,24 +534,25 @@ export function KeepsakeInvitation({
             })}
           </div>
         </div>
+        </div>
       </ScrollScrubSection>
 
       {/* 5. SWEET MOMENTS DUAL-ROW MOVING MEMORY CAROUSEL */}
-      <ScrollScrubSection className="py-6 w-full overflow-hidden">
-        <div className="px-5 sm:px-6 mb-4 flex items-baseline justify-between max-w-xl mx-auto">
+      <ScrollScrubSection id="moments" className="py-6 lg:py-16 w-full overflow-hidden">
+        <div className="px-5 sm:px-6 mb-4 lg:mb-6 flex items-baseline justify-between max-w-xl lg:max-w-5xl mx-auto">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#9E3359]">
               Our Little Sunshine
             </p>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2B1F1A]">
+            <h2 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#2B1F1A]">
               Sweet Moments
             </h2>
           </div>
-          <span className="text-[11px] font-bold text-[#8A7366]">Hold to pause</span>
+          <span className="text-[11px] font-bold text-[#8A7366]">Hover or hold to pause</span>
         </div>
 
         <div
-          className="marquee-wrap relative space-y-3"
+          className="marquee-wrap relative space-y-3 lg:space-y-4"
           style={{
             maskImage:
               "linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)",
@@ -559,11 +561,11 @@ export function KeepsakeInvitation({
           }}
         >
           {/* Row 1 — Gliding Left */}
-          <div className="marquee-track-left gap-3 pr-3">
+          <div className="marquee-track-left gap-3 lg:gap-4 pr-3 lg:pr-4">
             {[...GALLERY_ROW_1, ...GALLERY_ROW_1].map((item, idx) => (
               <figure
                 key={`r1-${idx}`}
-                className="shrink-0 w-[148px] sm:w-[190px] aspect-[3/4] rounded-[1.25rem] overflow-hidden bg-[#F1E6D6] border-[3px] border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
+                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
               >
                 <img
                   src={item.src}
@@ -577,11 +579,11 @@ export function KeepsakeInvitation({
           </div>
 
           {/* Row 2 — Gliding Right */}
-          <div className="marquee-track-right gap-3 pr-3">
+          <div className="marquee-track-right gap-3 lg:gap-4 pr-3 lg:pr-4">
             {[...GALLERY_ROW_2, ...GALLERY_ROW_2].map((item, idx) => (
               <figure
                 key={`r2-${idx}`}
-                className="shrink-0 w-[148px] sm:w-[190px] aspect-[3/4] rounded-[1.25rem] overflow-hidden bg-[#F1E6D6] border-[3px] border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
+                className="shrink-0 w-[148px] sm:w-[190px] lg:w-[230px] aspect-[3/4] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-[#F1E6D6] border-[3px] lg:border-4 border-white shadow-[0_10px_22px_-10px_rgba(43,31,26,0.22)]"
               >
                 <img
                   src={item.src}
@@ -597,7 +599,7 @@ export function KeepsakeInvitation({
       </ScrollScrubSection>
 
       {/* 6. RSVP SECTION */}
-      <ScrollScrubSection id="rsvp" className="px-4 sm:px-6 pt-6 pb-12 max-w-xl mx-auto">
+      <ScrollScrubSection id="rsvp" className="px-4 sm:px-6 pt-6 pb-12 lg:py-16 max-w-xl lg:max-w-2xl mx-auto">
         <RsvpScene settings={settings} dates={dates} />
       </ScrollScrubSection>
 

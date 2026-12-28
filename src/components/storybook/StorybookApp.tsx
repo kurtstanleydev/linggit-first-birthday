@@ -72,13 +72,36 @@ export function StorybookApp({
     if (!prefersReducedMotion) {
       void import("canvas-confetti")
         .then(({ default: confetti }) => {
+          // Beat 1: Tight golden & rose seal-pop burst from the envelope center
           confetti({
-            particleCount: 65,
-            spread: 78,
-            origin: { y: 0.62 },
-            colors: ["#f49ab6", "#7bc0e3", "#fbe07b", "#fffbf2"],
+            particleCount: 42,
+            spread: 64,
+            startVelocity: 28,
+            origin: { y: 0.56 },
+            colors: ["#FBE07B", "#F48FB1", "#FFFBF4", "#D8B884"],
             disableForReducedMotion: true,
           });
+          // Beat 2: Twin celebratory side cannons as the keepsake letter rises to full view
+          window.setTimeout(() => {
+            confetti({
+              particleCount: 38,
+              angle: 62,
+              spread: 58,
+              startVelocity: 42,
+              origin: { x: 0.08, y: 0.68 },
+              colors: ["#C94B77", "#F48FB1", "#FBE07B", "#6BAED6", "#FFFBF4"],
+              disableForReducedMotion: true,
+            });
+            confetti({
+              particleCount: 38,
+              angle: 118,
+              spread: 58,
+              startVelocity: 42,
+              origin: { x: 0.92, y: 0.68 },
+              colors: ["#C94B77", "#F48FB1", "#FBE07B", "#6BAED6", "#FFFBF4"],
+              disableForReducedMotion: true,
+            });
+          }, 620);
         })
         .catch(() => {});
     }
@@ -89,7 +112,7 @@ export function StorybookApp({
         setOpening(false);
         window.scrollTo({ top: 0, behavior: "instant" });
       },
-      prefersReducedMotion ? 0 : 950
+      prefersReducedMotion ? 0 : 2250
     );
   }
 
@@ -123,9 +146,9 @@ export function StorybookApp({
 
   return (
     <div className="min-h-[100svh] flex flex-col relative overflow-x-hidden bg-[#FFFBF4]">
-      {/* Minimal Floating Top Bar (High-Contrast Cream Pill) */}
+      {/* Minimal Floating Top Bar (Compact on Mobile, Full Nav Pill on Desktop) */}
       <header className="fixed top-0 inset-x-0 z-40 px-3.5 sm:px-6 pt-[max(0.65rem,env(safe-area-inset-top))] pointer-events-none">
-        <div className="max-w-xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#FFFBF4]/95 backdrop-blur-md border border-[#E6D7C3] shadow-sm pointer-events-auto">
+        <div className="max-w-xl lg:max-w-5xl mx-auto flex items-center justify-between gap-2 px-2.5 sm:px-3.5 lg:px-5 py-1.5 lg:py-2 rounded-full bg-[#FFFBF4]/95 backdrop-blur-md border border-[#E6D7C3] shadow-sm pointer-events-auto">
           <button
             type="button"
             onClick={replayEnvelope}
@@ -139,6 +162,26 @@ export function StorybookApp({
               <span className="text-[#C94B77]">.</span>
             </span>
           </button>
+
+          {/* Desktop-Only Section Navigation Links */}
+          {opened && (
+            <nav aria-label="Invitation sections" className="hidden lg:flex items-center gap-1">
+              {[
+                { href: "#letter", label: "Invitation" },
+                { href: "#venue", label: "When & Where" },
+                { href: "#dress-code", label: "Attire" },
+                { href: "#moments", label: "Moments" },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-extrabold text-[#6B564B] hover:text-[#2B1F1A] hover:bg-[#FAF4E8] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           <div className="flex items-center gap-1.5">
             <button
