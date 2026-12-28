@@ -353,31 +353,7 @@ export function GuestBoard({
   if (order === "headcount") visible.sort((a, b) => b.adults + b.children - a.adults - a.children);
 
   return (
-    <section className="space-y-5" aria-labelledby="guest-replies-title">
-      {/* Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E3359]">
-            Attendance Roster
-          </span>
-          <h2 id="guest-replies-title" className="font-editorial text-3xl sm:text-[34px] font-semibold text-[#2C221E] leading-[1.12] tracking-tight mt-1">
-            Guest Replies
-          </h2>
-          <p className="text-sm font-medium text-[#6B5A50] mt-1.5">
-            Review RSVPs submitted from the invitation and record replies received in person or by message.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setEditor("new")}
-          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 rounded-xl bg-[#9E3359] hover:bg-[#862849] active:scale-[0.985] text-[#FFFBF4] text-xs font-bold tracking-wide shadow-[0_12px_24px_-12px_rgba(158,51,89,0.55)] transition-all self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" aria-hidden="true" />
-          Record a reply
-        </button>
-      </div>
-
+    <section className="space-y-3.5" aria-label="Guest replies">
       {editor && (
         <ReplyEditor
           key={editor === "new" ? editor : editor.id}
@@ -388,34 +364,34 @@ export function GuestBoard({
         />
       )}
 
-      {/* Search, Segmented Filter Pills, Sort, & Actions */}
-      <div className="rounded-2xl border border-[#e7dcc8] bg-[#fffdf8] p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center gap-3">
-        <label className="relative flex-1 min-w-[200px]">
+      {/* Compact Toolbar: Search, Filter, Sort, Actions */}
+      <div className="rounded-xl border border-[#E6D7C3] bg-[#FFFDF9] p-2.5 flex flex-col lg:flex-row lg:items-center gap-2.5">
+        <label className="relative flex-1 min-w-[180px]">
           <Search
-            className="w-4 h-4 text-[#645147] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-3.5 h-3.5 text-[#7D6A5E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <span className="sr-only">Search replies</span>
           <input
             type="search"
-            placeholder="Search guest names or messages..."
+            placeholder="Search guests or notes..."
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="w-full min-h-[42px] rounded-xl border border-[#dfd2be] bg-white pl-10 pr-3.5 py-2 text-sm font-semibold text-[#2e221d] placeholder:text-[#645147]/60 focus:border-[#c94b77] focus:outline-none"
+            className="w-full min-h-[36px] rounded-lg border border-[#E2D3BC] bg-white pl-9 pr-3 py-1.5 text-xs font-semibold text-[#2C221E] placeholder:text-[#9A887C] focus:border-[#9E3359] focus:outline-none"
           />
         </label>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <div
             role="group"
             aria-label="Filter replies"
-            className="inline-flex rounded-xl bg-[#f8eed9]/75 p-1 border border-[#e7dcc8]"
+            className="inline-flex rounded-lg bg-[#FAF4E8] p-0.5 border border-[#E6D7C3]"
           >
             {(
               [
                 { id: "all", label: `All (${items.length})` },
-                { id: "yes", label: `Attending (${totals.attending})` },
-                { id: "no", label: `Declined (${totals.declined})` },
+                { id: "yes", label: `Yes (${totals.attending})` },
+                { id: "no", label: `No (${totals.declined})` },
               ] as const
             ).map((option) => (
               <button
@@ -423,10 +399,10 @@ export function GuestBoard({
                 type="button"
                 aria-pressed={filter === option.id}
                 onClick={() => setFilter(option.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
                   filter === option.id
-                    ? "bg-white text-[#9e3359] shadow-sm"
-                    : "text-[#645147] hover:text-[#2e221d]"
+                    ? "bg-white text-[#9E3359] shadow-sm"
+                    : "text-[#6B5A50] hover:text-[#2C221E]"
                 }`}
               >
                 {option.label}
@@ -440,10 +416,10 @@ export function GuestBoard({
               aria-label="Sort replies"
               value={order}
               onChange={(event) => setOrder(event.target.value)}
-              className="min-h-[40px] rounded-xl border border-[#dfd2be] bg-white px-3 py-1.5 text-xs font-extrabold text-[#2e221d] focus:border-[#c94b77] focus:outline-none"
+              className="min-h-[34px] rounded-lg border border-[#E2D3BC] bg-white px-2.5 py-1 text-[11px] font-bold text-[#2C221E] focus:border-[#9E3359] focus:outline-none"
             >
-              <option value="latest">Newest first</option>
-              <option value="name">Name A–Z</option>
+              <option value="latest">Newest</option>
+              <option value="name">A–Z</option>
               <option value="headcount">Group size</option>
             </select>
           </label>
@@ -452,20 +428,29 @@ export function GuestBoard({
             type="button"
             disabled={loading}
             onClick={onRefresh}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-[11px] font-bold text-[#2C221E] transition-colors disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
-            {loading ? "Refreshing…" : "Refresh"}
+            <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+            Refresh
           </button>
 
           <button
             type="button"
             disabled={!visible.length}
             onClick={() => downloadCsv(visible)}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors disabled:opacity-45"
+            className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg bg-white hover:bg-[#FAF4E8] border border-[#E2D3BC] text-[11px] font-bold text-[#2C221E] transition-colors disabled:opacity-45"
           >
-            <ArrowDownToLine className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
-            Export CSV
+            <ArrowDownToLine className="w-3 h-3 text-[#9E3359]" aria-hidden="true" />
+            CSV
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setEditor("new")}
+            className="inline-flex items-center justify-center gap-1 min-h-[34px] px-3 rounded-lg bg-[#9E3359] hover:bg-[#862849] text-[#FFFBF4] text-[11px] font-bold transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+            Add reply
           </button>
         </div>
       </div>
@@ -530,9 +515,9 @@ export function GuestBoard({
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-[#e7dcc8]/80" aria-label="RSVP responses">
+          <ul className="divide-y divide-[#EFE5D6]" aria-label="RSVP responses">
             {visible.map((entry) => (
-              <li key={entry.id} className="px-5 py-4 hover:bg-[#fffbf2]/75 transition-colors">
+              <li key={entry.id} className="px-4 py-3 hover:bg-[#FAF4E8]/60 transition-colors">
                 <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.4fr)_120px_minmax(150px,0.7fr)_72px] gap-3 md:gap-4 items-center">
                   {/* Guest Name + Source */}
                   <div className="flex items-center gap-3 min-w-0">

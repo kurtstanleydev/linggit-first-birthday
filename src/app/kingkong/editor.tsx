@@ -407,7 +407,7 @@ export function KingkongEditor({
   const entranceDelay = showWelcome && !instant ? 0.88 : 0.04;
 
   return (
-    <div className="relative min-h-[100svh] bg-[#FFFBF4] text-[#2C221E] grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="relative min-h-[100svh] bg-[#FFFBF4] text-[#2C221E] grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)]">
       {/* Post-Login Editorial Welcome Reveal (1.45s choreography) */}
       <AnimatePresence>
         {showWelcome && !instant && (
@@ -462,42 +462,36 @@ export function KingkongEditor({
         initial={instant ? false : { opacity: 0, x: -12 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.55, delay: entranceDelay, ease: EASE_EDITORIAL }}
-        className="bg-[#FFFDF9] border-b md:border-b-0 md:border-r border-[#E6D7C3] md:sticky md:top-0 md:h-[100svh] flex flex-col justify-between p-3.5 sm:p-4 md:p-5 gap-3.5 z-30"
+        className="bg-[#FFFDF9] border-b md:border-b-0 md:border-r border-[#E6D7C3] md:sticky md:top-0 md:h-[100svh] flex flex-col justify-between p-3 md:p-4 gap-3 z-30"
       >
-        <div className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <span
                 aria-hidden="true"
-                className="w-10 h-10 rounded-full bg-[#FFFBF4] border border-[#D8BE8B] shadow-[0_6px_18px_-8px_rgba(44,34,30,0.22)] relative flex items-center justify-center shrink-0"
+                className="w-8 h-8 rounded-full bg-[#FFFBF4] border border-[#D8BE8B] relative flex items-center justify-center shrink-0"
               >
-                <span className="absolute inset-[2.5px] rounded-full border border-[#E7D4AE]/80 pointer-events-none" />
-                <span className="font-editorial text-lg font-semibold text-[#9E3359] leading-none select-none">
+                <span className="font-editorial text-sm font-semibold text-[#9E3359] leading-none select-none">
                   Y
                 </span>
               </span>
-              <div className="min-w-0">
-                <strong className="block font-editorial text-base font-semibold text-[#2C221E] tracking-tight truncate">
-                  {saved.nickname}’s Studio
-                </strong>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7669] truncate">
-                  Host Dashboard
-                </span>
-              </div>
+              <strong className="font-editorial text-sm font-semibold text-[#2C221E] tracking-tight truncate">
+                {saved.nickname}’s Studio
+              </strong>
             </div>
 
             <button
               type="button"
               disabled={Boolean(busy)}
               onClick={signOut}
-              className="md:hidden inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl bg-[#FFFBF4] border border-[#E2D3BC] text-xs font-bold text-[#6B5A50] hover:text-[#2C221E] shrink-0"
+              className="md:hidden inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-lg bg-[#FFFBF4] border border-[#E2D3BC] text-[11px] font-bold text-[#6B5A50] hover:text-[#2C221E] shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <LogOut className="w-3 h-3" aria-hidden="true" />
               Sign out
             </button>
           </div>
 
-          <nav aria-label="Dashboard sections" className="grid grid-cols-4 md:grid-cols-1 gap-1.5">
+          <nav aria-label="Dashboard sections" className="grid grid-cols-4 md:grid-cols-1 gap-1">
             {views.map(({ id, label, mobileLabel, icon: Icon }) => {
               const active = view === id;
               return (
@@ -506,7 +500,7 @@ export function KingkongEditor({
                   type="button"
                   aria-current={active ? "page" : undefined}
                   onClick={() => selectView(id)}
-                  className={`relative flex flex-col sm:flex-row md:flex-row items-center justify-center md:justify-between gap-1 sm:gap-2 min-h-[48px] md:min-h-[42px] px-1.5 sm:px-2.5 md:px-3.5 py-1.5 md:py-0 rounded-xl text-[11px] sm:text-xs font-bold transition-colors ${
+                  className={`relative flex flex-col sm:flex-row md:flex-row items-center justify-center md:justify-between gap-1 sm:gap-2 min-h-[42px] md:min-h-[36px] px-1.5 sm:px-2.5 md:px-3 py-1 md:py-0 rounded-lg text-[11px] sm:text-xs font-bold transition-colors ${
                     active ? "text-[#9E3359]" : "text-[#6B5A50] hover:text-[#2C221E]"
                   }`}
                 >
@@ -514,27 +508,27 @@ export function KingkongEditor({
                     <motion.span
                       layoutId="kingkong-nav-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-xl bg-[#F8EAEF] border border-[#ECCAD6]/80"
+                      className="absolute inset-0 rounded-lg bg-[#F8EAEF] border border-[#ECCAD6]/80"
                     />
                   )}
-                  <span className="relative z-10 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2.5 min-w-0">
-                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="relative z-10 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 min-w-0">
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span className="md:hidden truncate">{mobileLabel}</span>
                     <span className="hidden md:inline truncate">{label}</span>
                   </span>
                   {id === "guests" && entries && (
-                    <span className="relative z-10 hidden sm:inline-flex px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[10px] font-bold text-[#2C221E] tabular-nums">
+                    <span className="relative z-10 hidden sm:inline-flex px-1.5 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[10px] font-bold text-[#2C221E] tabular-nums">
                       {entries.length}
                     </span>
                   )}
                   {id === "guests" && entries && (
-                    <span className="sm:hidden z-10 absolute top-1 right-1.5 px-1.5 py-0.2 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[9px] font-bold text-[#2C221E] tabular-nums">
+                    <span className="sm:hidden z-10 absolute top-1 right-1 px-1 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[9px] font-bold text-[#2C221E] tabular-nums">
                       {entries.length}
                     </span>
                   )}
                   {id === "invitation" && dirty && (
                     <span
-                      className="relative z-10 absolute top-2 right-2 md:static inline-block w-2 h-2 rounded-full bg-[#C9841A]"
+                      className="relative z-10 absolute top-1.5 right-1.5 md:static inline-block w-1.5 h-1.5 rounded-full bg-[#C9841A]"
                       aria-hidden="true"
                     />
                   )}
@@ -544,23 +538,23 @@ export function KingkongEditor({
           </nav>
         </div>
 
-        <div className="hidden md:flex flex-col gap-2 pt-4 border-t border-[#EFE5D6]">
+        <div className="hidden md:flex flex-col gap-1.5 pt-3 border-t border-[#EFE5D6]">
           <a
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between gap-2 min-h-[40px] px-3.5 rounded-xl bg-[#FAF4E8] hover:bg-[#F3E8D4] border border-[#E6D7C3] text-xs font-bold text-[#2C221E] transition-colors"
+            className="flex items-center justify-between gap-2 min-h-[34px] px-3 rounded-lg bg-[#FAF4E8] hover:bg-[#F3E8D4] border border-[#E6D7C3] text-[11px] font-bold text-[#2C221E] transition-colors"
           >
-            <span>View live site</span>
+            <span>Live site</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
           </a>
           <button
             type="button"
             disabled={Boolean(busy)}
             onClick={signOut}
-            className="flex items-center gap-2 min-h-[40px] px-3.5 rounded-xl text-xs font-bold text-[#7D6A5E] hover:bg-[#F8EAEF] hover:text-[#9E3359] transition-colors disabled:opacity-45"
+            className="flex items-center gap-2 min-h-[34px] px-3 rounded-lg text-[11px] font-bold text-[#7D6A5E] hover:bg-[#F8EAEF] hover:text-[#9E3359] transition-colors disabled:opacity-45"
           >
-            <LogOut className="w-4 h-4" aria-hidden="true" />
+            <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
             Sign out
           </button>
         </div>
@@ -568,14 +562,14 @@ export function KingkongEditor({
 
       {/* Main Workspace */}
       <div className="min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-[#FFFBF4]/92 backdrop-blur-md border-b border-[#E6D7C3] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <h1 className="font-editorial text-lg sm:text-xl font-semibold text-[#2C221E] tracking-tight truncate">
+        <header className="sticky top-0 z-20 bg-[#FFFBF4]/92 backdrop-blur-md border-b border-[#E6D7C3] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <h1 className="font-editorial text-base sm:text-lg font-semibold text-[#2C221E] tracking-tight truncate">
               {activeViewLabel}
             </h1>
             {dirty && (
-              <span className="px-2.5 py-1 rounded-full bg-[#FBE8B8] border border-[#DFC07A] text-[11px] font-bold text-[#70451E] shrink-0">
-                Unpublished changes
+              <span className="px-2 py-0.5 rounded-full bg-[#FBE8B8] border border-[#DFC07A] text-[10px] font-bold text-[#70451E] shrink-0">
+                Unpublished
               </span>
             )}
           </div>
@@ -584,14 +578,14 @@ export function KingkongEditor({
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors shrink-0"
+            className="inline-flex items-center gap-1 min-h-[32px] px-3 rounded-lg bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-[11px] font-bold text-[#2C221E] transition-colors shrink-0"
           >
             View invitation
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
+            <ArrowUpRight className="w-3 h-3 text-[#9E3359]" aria-hidden="true" />
           </a>
         </header>
 
-        <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 py-4 sm:py-5">
           {error && (view === "overview" || view === "guests") && (
             <p
               role="alert"
@@ -646,41 +640,26 @@ export function KingkongEditor({
             )}
           </AnimatePresence>
 
-          <form onSubmit={publish} noValidate hidden={view !== "invitation" && view !== "media"} className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E3359]">
-                  {view === "media" ? "Keepsake Assets" : "Invitation Copy & Details"}
-                </span>
-                <h2 className="font-editorial text-3xl sm:text-[34px] font-semibold text-[#2C221E] leading-[1.12] tracking-tight mt-1">
-                  {view === "media" ? "Media" : "Invitation"}
-                </h2>
-                <p className="text-sm font-medium text-[#6B5A50] mt-1.5">
-                  {view === "media"
-                    ? "Manage the portrait, opening cover, and background track guests see and hear."
-                    : "Edit sections and review the live preview before publishing."}
-                </p>
-              </div>
-
-              {view === "invitation" && (
+          <form onSubmit={publish} noValidate hidden={view !== "invitation" && view !== "media"} className="space-y-4">
+            {view === "invitation" && (
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <InvitationSectionTabs section={section} onSelectSection={setSection} />
                 <button
                   type="button"
                   aria-expanded={previewOpen}
                   aria-controls="invitation-preview"
                   onClick={() => setPreviewOpen((open) => !open)}
-                  className="xl:hidden inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] self-start transition-colors"
+                  className="xl:hidden inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-lg bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-[11px] font-bold text-[#2C221E] transition-colors"
                 >
-                  {previewOpen ? <EyeOff className="w-4 h-4 text-[#9E3359]" aria-hidden="true" /> : <Eye className="w-4 h-4 text-[#9E3359]" aria-hidden="true" />}
-                  {previewOpen ? "Hide preview" : "Preview draft"}
+                  {previewOpen ? <EyeOff className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" /> : <Eye className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />}
+                  {previewOpen ? "Hide preview" : "Preview"}
                 </button>
-              )}
-            </div>
-
-            {view === "invitation" && <InvitationSectionTabs section={section} onSelectSection={setSection} />}
+              </div>
+            )}
 
             <fieldset disabled={!ready || busy === "publish" || busy === "logout"} className="border-0 p-0 m-0 min-w-0">
               {view === "invitation" && (
-                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
+                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
                   <InvitationFormSections
                     draft={draft}
                     section={section}

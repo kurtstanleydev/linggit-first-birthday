@@ -39,13 +39,12 @@ const mediaSlots: { key: MediaSlot; title: string; subtitle: string; hint: strin
 function SectionPanel({
   id,
   title,
-  description,
   hidden,
   children,
 }: {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   hidden?: boolean;
   children: ReactNode;
 }) {
@@ -56,22 +55,21 @@ function SectionPanel({
       className={
         hidden
           ? "hidden"
-          : "rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_14px_34px_-24px_rgba(44,34,30,0.16)] space-y-5"
+          : "rounded-xl border border-[#E6D7C3] bg-[#FFFDF9] p-4 sm:p-5 space-y-4"
       }
     >
-      <div className="border-b border-[#EFE5D6] pb-3.5">
-        <h3 className="font-editorial text-xl font-semibold text-[#2C221E] tracking-tight">{title}</h3>
-        <p className="text-xs font-medium text-[#7D6A5E] mt-1">{description}</p>
-      </div>
+      <h3 className="font-editorial text-base font-semibold text-[#2C221E] tracking-tight border-b border-[#EFE5D6] pb-2.5">
+        {title}
+      </h3>
       {children}
     </section>
   );
 }
 
 const inputBase =
-  "w-full min-h-[46px] rounded-xl border border-[#DFCDAF] bg-white px-3.5 py-2.5 text-sm sm:text-base font-medium text-[#2C221E] placeholder:text-[#9A887C]/70 transition-all focus:border-[#9E3359] focus:ring-4 focus:ring-[#9E3359]/10 focus:outline-none";
+  "w-full min-h-[38px] rounded-lg border border-[#DFCDAF] bg-white px-3 py-2 text-sm font-medium text-[#2C221E] placeholder:text-[#9A887C]/70 transition-all focus:border-[#9E3359] focus:ring-2 focus:ring-[#9E3359]/10 focus:outline-none";
 
-const labelClass = "block space-y-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B5A50]";
+const labelClass = "block space-y-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#6B5A50]";
 
 export function InvitationSectionTabs({
   section,
@@ -81,7 +79,7 @@ export function InvitationSectionTabs({
   onSelectSection: (next: InvitationSection) => void;
 }) {
   return (
-    <nav aria-label="Invitation sections" className="flex flex-wrap gap-2">
+    <nav aria-label="Invitation sections" className="flex flex-wrap gap-1.5">
       {invitationSections.map(({ id, label }) => {
         const Icon = sectionIcons[id];
         const active = section === id;
@@ -91,9 +89,9 @@ export function InvitationSectionTabs({
             type="button"
             aria-pressed={active}
             onClick={() => onSelectSection(id)}
-            className={`inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl text-xs font-bold border transition-all ${
+            className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-lg text-xs font-bold border transition-all ${
               active
-                ? "bg-[#9E3359] border-[#9E3359] text-[#FFFBF4] shadow-[0_10px_20px_-10px_rgba(158,51,89,0.5)]"
+                ? "bg-[#9E3359] border-[#9E3359] text-[#FFFBF4]"
                 : "bg-[#FFFDF9] border-[#E2D3BC] text-[#6B5A50] hover:bg-[#FAF4E8] hover:text-[#2C221E]"
             }`}
           >
@@ -404,111 +402,90 @@ export function MediaPanel({
   onRestoreDefault: (slot: MediaSlot) => void;
 }) {
   return (
-    <section
-      id="media"
-      className="rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9] p-5 sm:p-6 shadow-[0_14px_34px_-24px_rgba(44,34,30,0.16)] space-y-5"
-    >
-      <div className="border-b border-[#EFE5D6] pb-3.5">
-        <h3 className="font-editorial text-xl font-semibold text-[#2C221E] tracking-tight">
-          Photos &amp; Music
-        </h3>
-        <p className="text-xs font-medium text-[#7D6A5E] mt-1">
-          Upload custom visuals or a background track, then publish changes to update the live invitation.
-        </p>
-      </div>
+    <section id="media" className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      {mediaSlots.map(({ key, title }) => {
+        const source = invitationMediaUrl(draft.media[key]);
+        const isStaged = draft.media[key] !== saved.media[key];
+        const statusLabel = isStaged ? "Staged" : source ? "Published" : "Default";
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {mediaSlots.map(({ key, title, subtitle, hint }) => {
-          const source = invitationMediaUrl(draft.media[key]);
-          const isStaged = draft.media[key] !== saved.media[key];
-          const statusLabel = isStaged ? "Ready to publish" : source ? "Published" : "Default";
+        return (
+          <article
+            key={key}
+            className="rounded-xl border border-[#E6D7C3] bg-[#FFFDF9] p-3.5 flex flex-col justify-between gap-3"
+          >
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="font-editorial text-sm font-semibold text-[#2C221E]">{title}</h4>
+                <span
+                  className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    isStaged
+                      ? "bg-[#FBE8B8] text-[#70451E]"
+                      : source
+                        ? "bg-[#E6F1E0] text-[#2A5C3D]"
+                        : "bg-[#EFE5D6] text-[#6B5A50]"
+                  }`}
+                >
+                  {statusLabel}
+                </span>
+              </div>
 
-          return (
-            <article
-              key={key}
-              className="rounded-2xl border border-[#EFE5D6] bg-[#FFFBF4] p-4 flex flex-col justify-between gap-3.5"
-            >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h4 className="font-editorial text-base font-semibold text-[#2C221E]">{title}</h4>
-                    <p className="text-[11px] font-medium text-[#7D6A5E] mt-0.5">{subtitle}</p>
+              {key === "music" ? (
+                source ? (
+                  <div className="rounded-lg bg-white border border-[#E6D7C3] p-2">
+                    <audio controls preload="none" src={source} className="w-full h-9" />
                   </div>
-                  <span
-                    className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      isStaged
-                        ? "bg-[#FBE8B8] text-[#70451E]"
-                        : source
-                          ? "bg-[#E6F1E0] text-[#2A5C3D]"
-                          : "bg-[#EFE5D6] text-[#6B5A50]"
-                    }`}
-                  >
-                    {statusLabel}
-                  </span>
-                </div>
-
-                {key === "music" ? (
-                  source ? (
-                    <div className="rounded-xl bg-white border border-[#E6D7C3] p-2.5">
-                      <audio controls preload="none" src={source} className="w-full h-10" />
-                    </div>
-                  ) : (
-                    <div className="h-36 rounded-xl bg-[#1B1210] border border-[#D8BE8B]/35 flex flex-col items-center justify-center gap-2 text-[#D8BE8B]">
-                      <Music2 className="w-6 h-6" aria-hidden="true" />
-                      <span className="text-[11px] font-semibold tracking-wide text-[#F6E8CC]">
-                        Built-in Lullaby Track
-                      </span>
-                    </div>
-                  )
                 ) : (
-                  <div className="h-36 rounded-xl overflow-hidden border border-[#E6D7C3] bg-[#1B1210]">
-                    <img
-                      loading="lazy"
-                      src={
-                        source ||
-                        (key === "portrait" ? "/images/yishen-portrait.jpg" : "/images/sunshine-storybook.webp")
-                      }
-                      alt={title}
-                      className={`w-full h-full object-cover ${key === "portrait" ? "object-[center_20%]" : "object-center"}`}
-                    />
+                  <div className="h-32 rounded-lg bg-[#1B1210] border border-[#D8BE8B]/35 flex flex-col items-center justify-center gap-1.5 text-[#D8BE8B]">
+                    <Music2 className="w-5 h-5" aria-hidden="true" />
+                    <span className="text-[11px] font-semibold text-[#F6E8CC]">Built-in Lullaby</span>
                   </div>
-                )}
-
-                <p className="text-[11px] font-medium text-[#7D6A5E] leading-relaxed">{hint}</p>
-              </div>
-
-              <div className="space-y-2 pt-1">
-                <label className="relative flex items-center justify-center gap-2 min-h-[40px] rounded-xl bg-white hover:bg-[#FAF4E8] border border-[#DFCDAF] px-4 text-xs font-bold text-[#2C221E] cursor-pointer transition-colors">
-                  <ImagePlus className="w-4 h-4 text-[#9E3359]" aria-hidden="true" />
-                  <span>{busy === key ? "Uploading…" : source ? "Replace file" : "Upload file"}</span>
-                  <input
-                    type="file"
-                    aria-label={`Upload ${title.toLowerCase()}`}
-                    accept={key === "music" ? ".mp3,audio/mpeg" : "image/*"}
-                    disabled={Boolean(busy)}
-                    onChange={(event) => {
-                      onUpload(key, event.currentTarget.files?.[0]);
-                      event.currentTarget.value = "";
-                    }}
-                    className="absolute inset-0 opacity-0 cursor-pointer"
+                )
+              ) : (
+                <div className="h-32 rounded-lg overflow-hidden border border-[#E6D7C3] bg-[#1B1210]">
+                  <img
+                    loading="lazy"
+                    src={
+                      source ||
+                      (key === "portrait" ? "/images/yishen-portrait.jpg" : "/images/sunshine-storybook.webp")
+                    }
+                    alt={title}
+                    className={`w-full h-full object-cover ${key === "portrait" ? "object-[center_20%]" : "object-center"}`}
                   />
-                </label>
+                </div>
+              )}
+            </div>
 
-                {source && (
-                  <button
-                    type="button"
-                    disabled={Boolean(busy)}
-                    onClick={() => onRestoreDefault(key)}
-                    className="w-full text-center text-xs font-bold text-[#9E3359] hover:underline py-1 disabled:opacity-45"
-                  >
-                    Restore default
-                  </button>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+            <div className="space-y-1.5">
+              <label className="relative flex items-center justify-center gap-1.5 min-h-[34px] rounded-lg bg-white hover:bg-[#FAF4E8] border border-[#DFCDAF] px-3 text-xs font-bold text-[#2C221E] cursor-pointer transition-colors">
+                <ImagePlus className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
+                <span>{busy === key ? "Uploading…" : source ? "Replace" : "Upload"}</span>
+                <input
+                  type="file"
+                  aria-label={`Upload ${title.toLowerCase()}`}
+                  accept={key === "music" ? ".mp3,audio/mpeg" : "image/*"}
+                  disabled={Boolean(busy)}
+                  onChange={(event) => {
+                    onUpload(key, event.currentTarget.files?.[0]);
+                    event.currentTarget.value = "";
+                  }}
+                  className="absolute inset-0 opacity-0 cursor-pointer"
+                />
+              </label>
+
+              {source && (
+                <button
+                  type="button"
+                  disabled={Boolean(busy)}
+                  onClick={() => onRestoreDefault(key)}
+                  className="w-full text-center text-[11px] font-bold text-[#9E3359] hover:underline py-0.5 disabled:opacity-45"
+                >
+                  Restore default
+                </button>
+              )}
+            </div>
+          </article>
+        );
+      })}
     </section>
   );
 }
