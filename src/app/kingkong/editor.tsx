@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Eye, EyeOff, Image, LayoutDashboard, LogOut, Pencil, RotateCcw, Sun, Users } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, Eye, EyeOff, Image, LayoutDashboard, LogOut, Pencil, RotateCcw, Users } from "lucide-react";
 import { invitationSettingsSchema, MAX_MEDIA_BYTES, type InvitationSettings, type MediaSlot } from "@/lib/invitation-settings";
 import type { RsvpEntry, RsvpFields } from "@/lib/rsvp";
 import { GuestBoard } from "./rsvp-board";
@@ -139,7 +140,9 @@ const views = [
 ] as const;
 
 type View = (typeof views)[number]["id"];
+const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const draftStorageKey = "kingkong-invitation-draft";
+const loginWelcomeKey = "kingkong-just-signed-in";
 const dashboardView = (value?: string | null): View => views.find((entry) => entry.id === value)?.id ?? "overview";
 
 export function KingkongEditor({
@@ -173,6 +176,9 @@ export function KingkongEditor({
   const copyTimerRef = useRef<number>();
   const refreshSequence = useRef(0);
   const [ready, setReady] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const instant = Boolean(prefersReducedMotion);
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft);
 
   useEffect(() => {
@@ -181,12 +187,22 @@ export function KingkongEditor({
       if (stored?.revision === initialRevision && stored?.settings) {
         setDraft(mergeDraftSettings(stored.settings, initial));
       }
+      if (sessionStorage.getItem(loginWelcomeKey) === "1") {
+        sessionStorage.removeItem(loginWelcomeKey);
+        setShowWelcome(true);
+      }
     } catch {
       // Editing is still available with storage disabled.
     }
     setReady(true);
     return () => window.clearTimeout(copyTimerRef.current);
   }, [initial, initialRevision]);
+
+  useEffect(() => {
+    if (!showWelcome) return;
+    const timer = window.setTimeout(() => setShowWelcome(false), instant ? 60 : 1250);
+    return () => window.clearTimeout(timer);
+  }, [showWelcome, instant]);
 
   useEffect(() => {
     if (!ready) return;
@@ -388,22 +404,85 @@ export function KingkongEditor({
   }
 
   const activeViewLabel = views.find((item) => item.id === view)?.label ?? "Party dashboard";
+  const entranceDelay = showWelcome && !instant ? 0.88 : 0.04;
 
   return (
-    <div className="min-h-[100svh] bg-[#fffbf2] text-[#2e221d] grid grid-cols-1 md:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="relative min-h-[100svh] bg-[#FFFBF4] text-[#2C221E] grid grid-cols-1 md:grid-cols-[256px_minmax(0,1fr)]">
+      {/* Post-Login Editorial Welcome Reveal (1.45s choreography) */}
+      <AnimatePresence>
+        {showWelcome && !instant && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.48, ease: EASE_EDITORIAL }}
+            className="fixed inset-0 z-50 bg-[#1B1210] flex items-center justify-center pointer-events-none"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.88, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 1.06, y: -12 }}
+              transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
+              className="flex flex-col items-center text-center px-6"
+            >
+              <div className="relative w-16 h-16 rounded-full border border-[#D8BE8B]/75 flex items-center justify-center">
+                <motion.span
+                  initial={{ scale: 0.75, opacity: 0.7 }}
+                  animate={{ scale: 1.45, opacity: 0 }}
+                  transition={{ duration: 0.95, delay: 0.15, ease: EASE_EDITORIAL }}
+                  className="absolute inset-0 rounded-full border border-[#D8BE8B]/60"
+                />
+                <span className="font-editorial text-3xl font-semibold text-[#F6E8CC] leading-none">
+                  Y
+                </span>
+              </div>
+              <motion.span
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.18, ease: EASE_EDITORIAL }}
+                className="mt-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#D8BE8B]"
+              >
+                Access Granted
+              </motion.span>
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.28, ease: EASE_EDITORIAL }}
+                className="mt-1.5 font-editorial text-2xl font-medium text-[#FFFBF4] tracking-tight"
+              >
+                Welcome back, Host
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Desktop Sticky Left Sidebar / Mobile Compact Top Nav */}
-      <aside className="bg-[#fffdf8] border-b md:border-b-0 md:border-r border-[#e7dcc8] md:sticky md:top-0 md:h-[100svh] flex flex-col justify-between p-3.5 sm:p-4 gap-3 z-30">
-        <div className="space-y-3.5">
+      <motion.aside
+        initial={instant ? false : { opacity: 0, x: -12 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.55, delay: entranceDelay, ease: EASE_EDITORIAL }}
+        className="bg-[#FFFDF9] border-b md:border-b-0 md:border-r border-[#E6D7C3] md:sticky md:top-0 md:h-[100svh] flex flex-col justify-between p-3.5 sm:p-4 md:p-5 gap-3.5 z-30"
+      >
+        <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-10 h-10 rounded-2xl bg-[#fbe07b]/75 border border-[#e3bf75]/60 text-[#9e3359] flex items-center justify-center shrink-0">
-                <Sun className="w-5 h-5 stroke-[2.3]" aria-hidden="true" />
+            <div className="flex items-center gap-3 min-w-0">
+              <span
+                aria-hidden="true"
+                className="w-10 h-10 rounded-full bg-[#FFFBF4] border border-[#D8BE8B] shadow-[0_6px_18px_-8px_rgba(44,34,30,0.22)] relative flex items-center justify-center shrink-0"
+              >
+                <span className="absolute inset-[2.5px] rounded-full border border-[#E7D4AE]/80 pointer-events-none" />
+                <span className="font-editorial text-lg font-semibold text-[#9E3359] leading-none select-none">
+                  Y
+                </span>
               </span>
               <div className="min-w-0">
-                <strong className="block font-storybook text-base font-bold text-[#2e221d] truncate">
-                  {saved.nickname} turns one
+                <strong className="block font-editorial text-base font-semibold text-[#2C221E] tracking-tight truncate">
+                  {saved.nickname}’s Studio
                 </strong>
-                <span className="block text-[11px] font-bold text-[#645147] truncate">Party dashboard</span>
+                <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#8A7669] truncate">
+                  Host Dashboard
+                </span>
               </div>
             </div>
 
@@ -411,7 +490,7 @@ export function KingkongEditor({
               type="button"
               disabled={Boolean(busy)}
               onClick={signOut}
-              className="md:hidden inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-full bg-white border border-[#dfd2be] text-xs font-extrabold text-[#645147] hover:text-[#2e221d] shrink-0"
+              className="md:hidden inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl bg-[#FFFBF4] border border-[#E2D3BC] text-xs font-bold text-[#6B5A50] hover:text-[#2C221E] shrink-0"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               Sign out
@@ -427,30 +506,35 @@ export function KingkongEditor({
                   type="button"
                   aria-current={active ? "page" : undefined}
                   onClick={() => selectView(id)}
-                  className={`relative flex flex-col sm:flex-row md:flex-row items-center justify-center md:justify-between gap-1 sm:gap-2 min-h-[48px] md:min-h-[42px] px-1.5 sm:px-2.5 md:px-3.5 py-1.5 md:py-0 rounded-xl text-[11px] sm:text-xs font-extrabold transition-colors ${
-                    active
-                      ? "bg-[#fadce6] text-[#9e3359]"
-                      : "text-[#645147] hover:bg-[#fff6e2] hover:text-[#2e221d]"
+                  className={`relative flex flex-col sm:flex-row md:flex-row items-center justify-center md:justify-between gap-1 sm:gap-2 min-h-[48px] md:min-h-[42px] px-1.5 sm:px-2.5 md:px-3.5 py-1.5 md:py-0 rounded-xl text-[11px] sm:text-xs font-bold transition-colors ${
+                    active ? "text-[#9E3359]" : "text-[#6B5A50] hover:text-[#2C221E]"
                   }`}
                 >
-                  <span className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 min-w-0">
+                  {active && (
+                    <motion.span
+                      layoutId="kingkong-nav-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-xl bg-[#F8EAEF] border border-[#ECCAD6]/80"
+                    />
+                  )}
+                  <span className="relative z-10 flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2.5 min-w-0">
                     <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span className="md:hidden truncate">{mobileLabel}</span>
                     <span className="hidden md:inline truncate">{label}</span>
                   </span>
                   {id === "guests" && entries && (
-                    <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-white/90 border border-[#e7dcc8] text-[10px] font-extrabold text-[#2e221d]">
+                    <span className="relative z-10 hidden sm:inline-flex px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[10px] font-bold text-[#2C221E] tabular-nums">
                       {entries.length}
                     </span>
                   )}
                   {id === "guests" && entries && (
-                    <span className="sm:hidden absolute top-1.5 right-1.5 px-1.5 py-0.2 rounded-full bg-white/95 border border-[#e7dcc8] text-[9px] font-extrabold text-[#2e221d]">
+                    <span className="sm:hidden z-10 absolute top-1 right-1.5 px-1.5 py-0.2 rounded-full bg-[#FFFDF9] border border-[#E6D7C3] text-[9px] font-bold text-[#2C221E] tabular-nums">
                       {entries.length}
                     </span>
                   )}
                   {id === "invitation" && dirty && (
                     <span
-                      className="absolute top-2 right-2 md:static inline-block w-2 h-2 rounded-full bg-[#c9841a]"
+                      className="relative z-10 absolute top-2 right-2 md:static inline-block w-2 h-2 rounded-full bg-[#C9841A]"
                       aria-hidden="true"
                     />
                   )}
@@ -460,37 +544,37 @@ export function KingkongEditor({
           </nav>
         </div>
 
-        <div className="hidden md:flex flex-col gap-2 pt-4 border-t border-[#e7dcc8]/80">
+        <div className="hidden md:flex flex-col gap-2 pt-4 border-t border-[#EFE5D6]">
           <a
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between gap-2 min-h-[40px] px-3.5 rounded-xl bg-[#fff8ea] hover:bg-[#fbe07b]/40 border border-[#e7dcc8] text-xs font-extrabold text-[#2e221d] transition-colors"
+            className="flex items-center justify-between gap-2 min-h-[40px] px-3.5 rounded-xl bg-[#FAF4E8] hover:bg-[#F3E8D4] border border-[#E6D7C3] text-xs font-bold text-[#2C221E] transition-colors"
           >
             <span>View live site</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#9e3359]" aria-hidden="true" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
           </a>
           <button
             type="button"
             disabled={Boolean(busy)}
             onClick={signOut}
-            className="flex items-center gap-2 min-h-[40px] px-3.5 rounded-xl text-xs font-extrabold text-[#645147] hover:bg-[#fadce6]/50 hover:text-[#9e3359] transition-colors disabled:opacity-45"
+            className="flex items-center gap-2 min-h-[40px] px-3.5 rounded-xl text-xs font-bold text-[#7D6A5E] hover:bg-[#F8EAEF] hover:text-[#9E3359] transition-colors disabled:opacity-45"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             Sign out
           </button>
         </div>
-      </aside>
+      </motion.aside>
 
       {/* Main Workspace */}
       <div className="min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-[#fffbf2]/90 backdrop-blur-md border-b border-[#e7dcc8] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-[#FFFBF4]/92 backdrop-blur-md border-b border-[#E6D7C3] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <h1 className="font-storybook text-lg sm:text-xl font-bold text-[#2e221d] truncate">
+            <h1 className="font-editorial text-lg sm:text-xl font-semibold text-[#2C221E] tracking-tight truncate">
               {activeViewLabel}
             </h1>
             {dirty && (
-              <span className="px-2.5 py-1 rounded-full bg-[#fbe07b]/80 border border-[#e3bf75] text-[11px] font-extrabold text-[#70451e] shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-[#FBE8B8] border border-[#DFC07A] text-[11px] font-bold text-[#70451E] shrink-0">
                 Unpublished changes
               </span>
             )}
@@ -500,10 +584,10 @@ export function KingkongEditor({
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] text-xs font-extrabold text-[#2e221d] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] transition-colors shrink-0"
           >
             View invitation
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#9e3359]" aria-hidden="true" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#9E3359]" aria-hidden="true" />
           </a>
         </header>
 
@@ -511,51 +595,70 @@ export function KingkongEditor({
           {error && (view === "overview" || view === "guests") && (
             <p
               role="alert"
-              className="mb-5 rounded-2xl bg-[#fadce6]/65 border border-[#c94b77]/35 px-4 py-3 text-xs font-bold text-[#9e3359]"
+              className="mb-5 rounded-xl bg-[#9E3359]/[0.08] border border-[#9E3359]/25 px-4 py-3 text-xs font-semibold text-[#9E3359]"
             >
               {error}
             </p>
           )}
 
-          {view === "overview" && (
-            <OverviewPanel
-              saved={saved}
-              publishedAt={publishedAt}
-              entries={entries}
-              entriesError={entriesError}
-              linkState={linkState}
-              onSelectView={selectView}
-              onSelectReply={setSelectedReply}
-              onCopyGuestLink={() => void copyGuestLink()}
-              onDismissLinkFallback={() => setLinkState({ kind: "idle", text: "" })}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            {view === "overview" && (
+              <motion.div
+                key="overview"
+                initial={instant ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={instant ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+              >
+                <OverviewPanel
+                  saved={saved}
+                  publishedAt={publishedAt}
+                  entries={entries}
+                  entriesError={entriesError}
+                  linkState={linkState}
+                  entranceDelay={entranceDelay}
+                  onSelectView={selectView}
+                  onSelectReply={setSelectedReply}
+                  onCopyGuestLink={() => void copyGuestLink()}
+                  onDismissLinkFallback={() => setLinkState({ kind: "idle", text: "" })}
+                />
+              </motion.div>
+            )}
 
-          {view === "guests" && (
-            <GuestBoard
-              entries={entries}
-              initialReply={selectedReply}
-              loading={loadingEntries}
-              error={entriesError}
-              onRefresh={() => void refreshReplies()}
-              onSave={saveReply}
-              onDelete={deleteReply}
-            />
-          )}
+            {view === "guests" && (
+              <motion.div
+                key="guests"
+                initial={instant ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={instant ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+              >
+                <GuestBoard
+                  entries={entries}
+                  initialReply={selectedReply}
+                  loading={loadingEntries}
+                  error={entriesError}
+                  onRefresh={() => void refreshReplies()}
+                  onSave={saveReply}
+                  onDelete={deleteReply}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <form onSubmit={publish} noValidate hidden={view !== "invitation" && view !== "media"} className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9e3359]">
-                  {view === "media" ? "Storybook assets" : "Storybook copy & details"}
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E3359]">
+                  {view === "media" ? "Keepsake Assets" : "Invitation Copy & Details"}
                 </span>
-                <h2 className="font-storybook text-2xl sm:text-3xl font-bold text-[#2e221d] mt-0.5">
+                <h2 className="font-editorial text-3xl sm:text-[34px] font-semibold text-[#2C221E] leading-[1.12] tracking-tight mt-1">
                   {view === "media" ? "Media" : "Invitation"}
                 </h2>
-                <p className="text-sm font-semibold text-[#645147] mt-1">
+                <p className="text-sm font-medium text-[#6B5A50] mt-1.5">
                   {view === "media"
                     ? "Manage the portrait, opening cover, and background track guests see and hear."
-                    : "Edit sections and review the live Pop-Up Theater preview before publishing."}
+                    : "Edit sections and review the live preview before publishing."}
                 </p>
               </div>
 
@@ -565,9 +668,9 @@ export function KingkongEditor({
                   aria-expanded={previewOpen}
                   aria-controls="invitation-preview"
                   onClick={() => setPreviewOpen((open) => !open)}
-                  className="xl:hidden inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full bg-white hover:bg-[#f8eed9] border border-[#dfd2be] text-xs font-extrabold text-[#2e221d] self-start transition-colors"
+                  className="xl:hidden inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F7EFE1] border border-[#E2D3BC] text-xs font-bold text-[#2C221E] self-start transition-colors"
                 >
-                  {previewOpen ? <EyeOff className="w-4 h-4 text-[#9e3359]" aria-hidden="true" /> : <Eye className="w-4 h-4 text-[#9e3359]" aria-hidden="true" />}
+                  {previewOpen ? <EyeOff className="w-4 h-4 text-[#9E3359]" aria-hidden="true" /> : <Eye className="w-4 h-4 text-[#9E3359]" aria-hidden="true" />}
                   {previewOpen ? "Hide preview" : "Preview draft"}
                 </button>
               )}
@@ -606,14 +709,14 @@ export function KingkongEditor({
             </fieldset>
 
             {/* Sticky Bottom Publish Bar */}
-            <div className="sticky bottom-3 z-20 rounded-2xl border border-[#e7dcc8] bg-[#fffdf8]/95 backdrop-blur-md px-4 sm:px-5 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div className="sticky bottom-3 z-20 rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9]/95 backdrop-blur-md px-4 sm:px-5 py-3 shadow-[0_14px_34px_-18px_rgba(44,34,30,0.22)] flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 {error ? (
-                  <p role="alert" className="text-xs font-extrabold text-[#9e3359]">
+                  <p role="alert" className="text-xs font-bold text-[#9E3359]">
                     {error}
                   </p>
                 ) : (
-                  <p role="status" className="text-xs font-bold text-[#645147]">
+                  <p role="status" className="text-xs font-semibold text-[#6B5A50]">
                     {message || (dirty ? "You have unpublished changes ready to go live." : "All published changes are live.")}
                   </p>
                 )}
@@ -625,7 +728,7 @@ export function KingkongEditor({
                     type="button"
                     disabled={Boolean(busy)}
                     onClick={discardDraft}
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-white hover:bg-[#fadce6]/60 border border-[#dfd2be] text-xs font-extrabold text-[#9e3359] transition-colors disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#FFFDF9] hover:bg-[#F8EAEF] border border-[#E2D3BC] text-xs font-bold text-[#9E3359] transition-colors disabled:opacity-45"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     Discard draft
@@ -634,7 +737,7 @@ export function KingkongEditor({
                 <button
                   type="submit"
                   disabled={!ready || !dirty || Boolean(busy)}
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-full bg-[#c94b77] hover:bg-[#9e3359] text-xs font-extrabold text-[#fffbf2] shadow-sm transition-colors disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 min-h-[42px] px-5 rounded-xl bg-[#9E3359] hover:bg-[#862849] text-xs font-bold text-[#FFFBF4] shadow-sm transition-colors disabled:opacity-45"
                 >
                   <Check className="w-4 h-4" aria-hidden="true" />
                   {busy === "publish" ? "Publishing…" : "Publish changes"}

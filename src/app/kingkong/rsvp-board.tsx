@@ -64,7 +64,7 @@ function downloadCsv(entries: RsvpEntry[]) {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "linggit-rsvps.csv";
+  link.download = "yishen-rsvps.csv";
   document.body.append(link);
   link.click();
   link.remove();
@@ -357,13 +357,13 @@ export function GuestBoard({
       {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#9e3359]">
-            Attendance roster
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E3359]">
+            Attendance Roster
           </span>
-          <h2 id="guest-replies-title" className="font-storybook text-2xl sm:text-3xl font-bold text-[#2e221d] mt-0.5">
-            Guest replies
+          <h2 id="guest-replies-title" className="font-editorial text-3xl sm:text-[34px] font-semibold text-[#2C221E] leading-[1.12] tracking-tight mt-1">
+            Guest Replies
           </h2>
-          <p className="text-sm font-semibold text-[#645147] mt-1">
+          <p className="text-sm font-medium text-[#6B5A50] mt-1.5">
             Review RSVPs submitted from the invitation and record replies received in person or by message.
           </p>
         </div>
@@ -371,7 +371,7 @@ export function GuestBoard({
         <button
           type="button"
           onClick={() => setEditor("new")}
-          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 rounded-full bg-[#c94b77] hover:bg-[#9e3359] text-[#fffbf2] text-xs font-extrabold shadow-sm transition-colors self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 rounded-xl bg-[#9E3359] hover:bg-[#862849] active:scale-[0.985] text-[#FFFBF4] text-xs font-bold tracking-wide shadow-[0_12px_24px_-12px_rgba(158,51,89,0.55)] transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           Record a reply
@@ -502,10 +502,10 @@ export function GuestBoard({
       )}
 
       {/* Guest Roster Card */}
-      <div className="rounded-3xl border border-[#e7dcc8] bg-[#fffdf8] shadow-sm overflow-hidden">
+      <div className="rounded-2xl border border-[#E6D7C3] bg-[#FFFDF9] shadow-[0_16px_40px_-28px_rgba(44,34,30,0.18)] overflow-hidden">
         <div
           aria-hidden="true"
-          className="hidden md:grid grid-cols-[minmax(0,1.4fr)_120px_minmax(150px,0.7fr)_72px] gap-4 px-5 py-3 bg-[#fff6e2]/80 border-b border-[#e7dcc8] text-[11px] font-extrabold uppercase tracking-wider text-[#645147]"
+          className="hidden md:grid grid-cols-[minmax(0,1.4fr)_120px_minmax(150px,0.7fr)_72px] gap-4 px-5 py-3 bg-[#FAF4E8]/85 border-b border-[#EFE5D6] text-[10px] font-bold uppercase tracking-[0.16em] text-[#7D6A5E]"
         >
           <span>Guest</span>
           <span>Response</span>
@@ -536,7 +536,7 @@ export function GuestBoard({
                 <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.4fr)_120px_minmax(150px,0.7fr)_72px] gap-3 md:gap-4 items-center">
                   {/* Guest Name + Source */}
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-full bg-[#d6eefa] text-[#256f9e] text-xs font-extrabold flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-[#F8EAEF] border border-[#ECCAD6] text-[#9E3359] text-xs font-bold flex items-center justify-center shrink-0">
                       {guestInitials(entry.name)}
                     </span>
                     <div className="min-w-0">

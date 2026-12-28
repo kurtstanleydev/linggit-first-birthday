@@ -73,6 +73,11 @@ export function KingkongSignIn() {
     setError("");
     try {
       await signInRequest(key);
+      try {
+        sessionStorage.setItem("kingkong-just-signed-in", "1");
+      } catch {
+        // Storage is optional
+      }
       setUnlocked(true);
       window.setTimeout(() => {
         location.replace(location.pathname + location.search);
