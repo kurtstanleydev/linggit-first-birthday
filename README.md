@@ -4,74 +4,84 @@
 
 <h1>Yishen's 1st Birthday &amp; Christening</h1>
 
-<p><em>An interactive editorial storybook invitation, 3D gold-foil keepsake pass, and private RSVP studio built with Next.js 15.</em></p>
+<p><em>An interactive digital keepsake invitation, 3D gold-foil pass, and private host studio — crafted so opening the link feels like breaking a real wax seal.</em></p>
 
 <p>
-  <a href="https://linggit-first-birthday.vercel.app"><strong>Open the Live Invitation</strong></a>
+  <a href="https://linggit-first-birthday.vercel.app"><strong>Open the Invitation</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#the-guest-experience">Guest Experience</a>
+  <a href="#the-invitation-in-five-acts">The Five Acts</a>
   &nbsp;&middot;&nbsp;
-  <a href="#the-host-studio-kingkong">Host Studio</a>
+  <a href="#the-ms-rachel-palette">Color Palette</a>
   &nbsp;&middot;&nbsp;
-  <a href="#local-setup--deployment">Setup &amp; Deploy</a>
+  <a href="#behind-the-curtain-kingkong">Host Studio</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#run--deploy">Run Locally</a>
 </p>
 
 </div>
 
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│  YOU ARE INVITED  ·  ONE BLESSED YEAR & CHRISTENING                     │
+│  Celebrant : Yishen Konstantina De Dios ("Linggit")                     │
+│  Date      : Sunday, January 10, 2027 · 9:00 AM                         │
+│  Location  : Parañaque City, Metro Manila                               │
+│  Live Link : https://linggit-first-birthday.vercel.app                  │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
 ---
 
-> Built to celebrate one blessed year and the christening of **Yishen Konstantina De Dios ("Linggit")** — designed to feel like opening a keepsake print envelope on your phone rather than filling out a generic event form.
+Most digital invitations are either a static Canva JPEG texted into a group chat or a sterile Google Form. This Next.js 15 web app turns **Yishen's 1st Birthday & Christening** into a tactile mobile-first keepsake scroll — complete with an animated envelope unseal, background music box, downloadable 3D gold-foil pass, and a private CMS so family hosts can update details and track RSVPs live.
 
-## The Guest Experience
+## The Invitation in Five Acts
 
-Every visit unfolds as a mobile-first **Editorial Keepsake Scroll** tuned for smooth playback on phones and desktops:
+| Act | Component | What Guests Experience |
+| :--- | :--- | :--- |
+| **I · The Unseal** | `UnsealEnvelope.tsx` | A 2.25-second choreographed envelope opening with a centered shockwave ring, confetti burst, and music playback (custom MP3 if provided, or a synthesized Web Audio music box fallback). |
+| **II · Dress the Part** | `DressCodeScene.tsx` | Interactive outfit swatches inspired by the Ms. Rachel palette so guests can coordinate effortlessly for church and the reception. |
+| **III · Sweet Moments** | `EditorialInvitation.tsx` | A curated 20-photo milestone gallery with `whileInView` reveals and an isolated countdown timer so scrolling stays 60fps smooth on mobile. |
+| **IV · The Keepsake Pass** | `KeepsakePass.tsx` | A tilt-reactive **3D gold-foil digital pass** with gyroscope shimmer that guests can export as a PNG straight to their camera roll. |
+| **V · Directions & RSVP** | `VenueLocationScene.tsx` · `RsvpScene.tsx` | One-tap Google Maps & Waze pins, downloadable `.ics` calendar file, and a Zod-validated RSVP form that saves straight to the host dashboard (plus optional WhatsApp confirmation). |
 
-1. **The Envelope Unseal (`UnsealEnvelope.tsx`)** — A 2.25-second choreographed reveal with a centered shockwave ring, subtle confetti burst, and an optional background soundtrack (playing a custom MP3 if provided, or falling back to a synthesized Web Audio music box).
-2. **Storybook Spreads & Ms. Rachel Palette (`src/components/storybook/`)** — Interactive color swatches (*Headband Pink*, *Overalls Blue*, *Sunshine Yellow*, *Crisp White*) so guests can coordinate outfits effortlessly for both church and reception.
-3. **Sweet Moments Gallery** — A curated 20-photo portrait & milestone showcase with `whileInView` reveals and isolated countdown timer updates so scrolling stays stutter-free.
-4. **3D Gold-Foil Keepsake Pass (`KeepsakePass.tsx`)** — A tilt-reactive digital event pass with gyroscope shimmer that guests can export as a high-resolution PNG straight to their camera roll.
-5. **Directions & One-Tap Calendar (`src/lib/calendar.ts`)** — Direct Google Maps and Waze links alongside a downloadable `.ics` calendar invite.
-6. **Built-In RSVP (`RsvpScene.tsx` -> `/api/rsvp`)** — Zod-validated guest submissions saved directly to the host dashboard, with an optional WhatsApp confirmation share.
-7. **Editorial Link Preview (`src/app/opengraph-image.tsx`)** — Automatically renders a custom `1200x630` Open Graph card whenever the invitation link is shared in Messenger, Viber, or WhatsApp.
+Sharing the link in Messenger, Viber, or WhatsApp automatically serves a custom `1200x630` editorial Open Graph card generated by [`src/app/opengraph-image.tsx`](src/app/opengraph-image.tsx).
 
-## The Host Studio (`/kingkong`)
+## The Ms. Rachel Palette
 
-A private editorial dashboard lets the hosts manage the entire celebration without touching code:
+Guests can tap through four coordinated tones defined in [`src/config/event-config.ts`](src/config/event-config.ts):
 
-| Module | What It Controls |
-| :--- | :--- |
-| **Overview (`overview-panel.tsx`)** | Live headcount totals, attending vs. declined breakdown, and recent replies |
-| **Invitation Editor (`invitation-form.tsx`)** | Update copy, schedule, venue details, and dress code, then publish live |
-| **Live Preview (`invitation-preview.tsx`)** | Side-by-side preview of draft edits before pushing them to guests |
-| **Media Manager (`/api/kingkong/upload`)** | Upload and swap celebration photos via Vercel Blob (with local dev fallback) |
-| **Guest Replies Board (`rsvp-board.tsx`)** | Search guests, manually log replies received via text/WhatsApp, edit party counts, and export filtered CSVs |
+- `#F48FB1` **Headband Pink** — Signature soft pink accents, sundresses, and bows
+- `#6BAED6` **Overalls Blue** — Cheerful denim, chambray shirts, and sky-blue polos
+- `#FBE07B` **Sunshine Yellow** — Warm playful yellow tees and light dresses
+- `#FFFFFF` **Crisp White** — Fresh, timeless tones for the christening ceremony
 
-## Technical Architecture
+## Behind the Curtain: `/kingkong`
 
-- **Framework:** Next.js 15 (`App Router`), React 18, TypeScript 5.6
-- **Styling & Motion:** Tailwind CSS 3, Framer Motion 11, `canvas-confetti`, Lucide icons
-- **Validation & Storage:** Zod v4 + `@vercel/blob` for production persistence, with automatic local JSON fallback (`src/lib/kingkong-store.ts`) when `BLOB_READ_WRITE_TOKEN` is unset during local development
+The hosts get a private editorial control desk at `/kingkong` so nobody has to redeploy code to change a schedule or check headcount:
+
+- **Overview & RSVP Board** — Live attending/declined totals, guest search, manual entry for replies received over text/WhatsApp, party-count edits, and one-click filtered CSV export.
+- **Invitation Editor + Live Preview** — Edit copy, venue details, and program items side by side with a live preview before clicking **Publish changes**.
+- **Media Manager** — Upload and swap celebration photos via `@vercel/blob` (automatically falling back to local JSON storage in `src/lib/kingkong-store.ts` when `BLOB_READ_WRITE_TOKEN` isn't configured locally).
+
+## Stack & Project Map
+
+**Next.js 15** (App Router) · **React 18** · **TypeScript 5.6** · **Tailwind CSS 3** · **Framer Motion 11** · **Zod v4** · **Vercel Blob** · **canvas-confetti**
 
 ```text
 src/
 ├── app/
-│   ├── page.tsx                  # Public guest invitation entry
-│   ├── opengraph-image.tsx       # Dynamic 1200x630 editorial OG preview
+│   ├── page.tsx                  # Public guest invitation
+│   ├── opengraph-image.tsx       # Dynamic 1200x630 link preview card
 │   ├── kingkong/                 # Private host CMS & RSVP board
-│   └── api/
-│       ├── rsvp/                 # Public guest RSVP intake
-│       ├── invitation-media/     # Uploaded media delivery
-│       └── kingkong/             # Auth session, settings, uploads & RSVPs
+│   └── api/                      # /rsvp, /invitation-media, /kingkong/*
 ├── components/
-│   ├── invitation/               # EditorialInvitation, UnsealEnvelope, InvitationHome
-│   └── storybook/                # KeepsakePass, DressCode, Venue, Milestones, RSVP scenes
-├── config/event-config.ts        # Default celebration date, venue, palette & program
-└── lib/                          # Web Audio music box, .ics calendar builder, storage
+│   ├── invitation/               # UnsealEnvelope, EditorialInvitation, InvitationHome
+│   └── storybook/                # KeepsakePass, DressCode, Venue, Milestones, RSVP
+├── config/event-config.ts        # Event defaults, palette, schedule & venue pins
+└── lib/                          # Web Audio music box, .ics calendar, Blob/JSON store
 ```
 
-## Local Setup & Deployment
-
-### Run Locally
+## Run & Deploy
 
 ```bash
 git clone https://github.com/kurtstanleydev/linggit-first-birthday.git
@@ -80,14 +90,4 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:3000` for the guest invitation and `http://localhost:3000/kingkong` for the host studio.
-
-### Customize Defaults & Media
-
-- **Event defaults:** Edit [`src/config/event-config.ts`](src/config/event-config.ts) to adjust the celebrant details, date, venue links, palette swatches, or schedule.
-- **Photos:** Place curated images inside `public/images/` (or upload live from `/kingkong`).
-- **Soundtrack:** Add an optional audio track under `public/audio/` — if absent, the built-in Web Audio chime plays automatically.
-
-### Deploy to Vercel
-
-Connect the repository to Vercel and configure your Vercel Blob store (`BLOB_READ_WRITE_TOKEN`) plus your `/kingkong` admin credentials in Project Environment Variables. Every push to `main` deploys automatically to `https://linggit-first-birthday.vercel.app`.
+Open `http://localhost:3000` for the guest invitation or `http://localhost:3000/kingkong` for the host studio. For production on Vercel, connect a Vercel Blob store (`BLOB_READ_WRITE_TOKEN`) and configure your `/kingkong` host credentials in environment variables.
