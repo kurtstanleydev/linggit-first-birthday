@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="public/images/sunshine-storybook.webp" alt="Yishen's 1st Birthday & Christening Storybook Cover" width="540" />
-
-<h1>Yishen's 1st Birthday &amp; Christening</h1>
-
-<p><em>An interactive digital keepsake invitation, 3D gold-foil pass, and private host studio — crafted so opening the link feels like breaking a real wax seal.</em></p>
+<img src=".github/readme-banner.svg" alt="Yishen's 1st Birthday & Christening — Digital Keepsake Invitation" width="100%" />
 
 <p>
   <a href="https://linggit-first-birthday.vercel.app"><strong>Open the Invitation</strong></a>
@@ -19,16 +15,6 @@
 </p>
 
 </div>
-
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│  YOU ARE INVITED  ·  ONE BLESSED YEAR & CHRISTENING                     │
-│  Celebrant : Yishen Konstantina De Dios ("Linggit")                     │
-│  Date      : Sunday, January 10, 2027 · 9:00 AM                         │
-│  Location  : Parañaque City, Metro Manila                               │
-│  Live Link : https://linggit-first-birthday.vercel.app                  │
-└─────────────────────────────────────────────────────────────────────────┘
-```
 
 ---
 

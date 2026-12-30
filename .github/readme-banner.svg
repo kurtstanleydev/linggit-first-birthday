@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-label="Yishen's 1st Birthday &amp; Christening — Digital Keepsake Invitation">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="55%" stop-color="#fdf6ea"/>
+      <stop offset="100%" stop-color="#f9edd9"/>
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c99a45"/>
+      <stop offset="45%" stop-color="#f3d689"/>
+      <stop offset="55%" stop-color="#fff2c2"/>
+      <stop offset="100%" stop-color="#c28e36"/>
+    </linearGradient>
+    <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f5e7d3"/>
+    </linearGradient>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+      @keyframes foilGlow { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      @keyframes floatDot { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+      .foil { animation: foilGlow 3.2s ease-in-out infinite; }
+      .bunt1 { animation: floatDot 3s ease-in-out infinite; }
+      .bunt2 { animation: floatDot 3s ease-in-out 0.6s infinite; }
+      .bunt3 { animation: floatDot 3s ease-in-out 1.2s infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="280" rx="16" fill="url(#paper)"/>
+  <!-- Double Gold-Foil Stationery Border -->
+  <rect x="14" y="14" width="872" height="252" rx="12" fill="none" stroke="url(#goldFoil)" stroke-width="2" class="foil"/>
+  <rect x="22" y="22" width="856" height="236" rx="8" fill="none" stroke="#dfc185" stroke-width="0.9" stroke-dasharray="4 4"/>
+
+  <!-- Ms. Rachel Palette Bunting Dots Top Right -->
+  <g transform="translate(650, 42)">
+    <circle cx="0" cy="0" r="8" fill="#F48FB1" class="bunt1"/>
+    <circle cx="28" cy="0" r="8" fill="#6BAED6" class="bunt2"/>
+    <circle cx="56" cy="0" r="8" fill="#FBE07B" class="bunt3"/>
+    <circle cx="84" cy="0" r="8" fill="#FFFFFF" stroke="#dfc185"/>
+    <text x="104" y="4" fill="#9a7b4f" font-size="9.5" letter-spacing="1.2" class="mono">PALETTE</text>
+  </g>
+
+  <!-- Left Keepsake Invitation Typography -->
+  <text x="52" y="58" fill="#b48332" font-size="10.5" font-weight="700" letter-spacing="2.4" class="mono">ONE BLESSED YEAR &amp; CHRISTENING</text>
+  <text x="50" y="114" fill="#3a2c22" font-size="44" font-weight="700" font-style="italic" class="serif">Yishen Konstantina</text>
+  <text x="52" y="146" fill="#7c6350" font-size="14.5" class="sans">Interactive storybook invitation, 2.25s envelope unseal,</text>
+  <text x="52" y="166" fill="#7c6350" font-size="14.5" class="sans">3D gold-foil keepsake pass &amp; private /kingkong RSVP studio.</text>
+
+  <!-- Date & Venue Stamp -->
+  <rect x="52" y="188" width="466" height="44" rx="8" fill="#ffffff" stroke="#e6cfa4"/>
+  <text x="68" y="207" fill="#b48332" font-size="9.5" font-weight="700" letter-spacing="1.2" class="mono">SUNDAY, JANUARY 10, 2027  ·  9:00 AM  ·  PARAÑAQUE CITY</text>
+  <text x="68" y="223" fill="#6e5a49" font-size="10.5" class="mono">NEXT.JS 15 · FRAMER MOTION · VERCEL BLOB · ZOD · ICS</text>
+
+  <!-- Right Illustrated Sealed Keepsake Envelope -->
+  <g transform="translate(604, 78)">
+    <!-- Soft shadow -->
+    <rect x="6" y="10" width="234" height="148" rx="10" fill="#d8be96" opacity="0.35"/>
+    <!-- Envelope Body -->
+    <rect width="234" height="148" rx="10" fill="url(#envBody)" stroke="url(#goldFoil)" stroke-width="1.6"/>
+    <!-- Envelope Flaps -->
+    <polyline points="4,6 117,84 230,6" fill="none" stroke="#d9b778" stroke-width="1.4"/>
+    <polyline points="4,142 86,78" fill="none" stroke="#e8d2a9" stroke-width="1.1"/>
+    <polyline points="230,142 148,78" fill="none" stroke="#e8d2a9" stroke-width="1.1"/>
+    <!-- Rose Wax Seal with Gold Monogram -->
+    <circle cx="117" cy="82" r="24" fill="#e57399" stroke="#f9d8e3" stroke-width="1.5"/>
+    <circle cx="117" cy="82" r="18" fill="none" stroke="#f7d58b" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="117" y="90" text-anchor="middle" fill="#fffdf8" font-size="22" font-style="italic" font-weight="700" class="serif">Y</text>
+    <text x="117" y="132" text-anchor="middle" fill="#9a7b4f" font-size="9" letter-spacing="1.8" class="mono">TAP TO UNSEAL · 2.25s</text>
+  </g>
+</svg>
