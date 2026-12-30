@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/images/sunshine-storybook.webp" alt="Yishen's 1st Birthday & Christening Storybook Cover" width="760" />
+<img src="public/images/sunshine-storybook.webp" alt="Yishen's 1st Birthday & Christening Storybook Cover" width="540" />
 
 <h1>Yishen's 1st Birthday &amp; Christening</h1>
 
